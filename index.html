@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="index">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZKAP · 거래소 연동 가이드</title>
 <meta name="description" content="ZKAP 지갑과 바이낸스, 바이비트 등 주요 거래소를 연동하는 방법을 단계별로 안내합니다.">
-<link rel="icon" href="images/zkap-wordmark.svg">
+<link rel="icon" href="images/zkap-wordmark.svg?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
@@ -52,6 +52,11 @@ a{color:var(--p-blue-50);text-decoration:none;}
 .topbar img.wordmark{height:24px;}
 .topbar .divider{width:1px;height:20px;background:var(--border);}
 .topbar .crumb{font-size:14px;font-weight:500;color:var(--content-secondary);}
+.topbar .sp{flex:1;}
+.lang-toggle{display:inline-flex;background:var(--surface-alt);border:1px solid var(--border);border-radius:9999px;padding:3px;gap:2px;}
+.lang-toggle button{border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--content-secondary);padding:5px 13px;border-radius:9999px;line-height:1;transition:color .15s ease, background .15s ease, box-shadow .15s ease;}
+.lang-toggle button.active{background:var(--surface);color:var(--p-blue-50);box-shadow:var(--shadow-sm);}
+.lang-toggle button:hover:not(.active){color:var(--content-strong);}
 
 /* ---------- wrap ---------- */
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px;}
@@ -149,9 +154,14 @@ a.card:hover .go i{transform:translateX(4px);}
 
 <div class="topbar">
   <div class="topbar-inner">
-    <img class="wordmark" src="images/zkap-wordmark.svg" alt="ZKAP">
+    <img class="wordmark" src="images/zkap-wordmark.svg?v=2" alt="ZKAP">
     <div class="divider"></div>
-    <span class="crumb">거래소 연동 가이드</span>
+    <span class="crumb" data-i18n="crumb">거래소 연동 가이드</span>
+    <span class="sp"></span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko">KO</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
   </div>
 </div>
 
@@ -159,35 +169,71 @@ a.card:hover .go i{transform:translateX(4px);}
 
   <!-- HERO -->
   <header class="hero">
-    <span class="eyebrow"><i data-lucide="book-open" style="width:15px;height:15px;"></i> 거래소 연동 가이드</span>
-    <h1>ZKAP 지갑에<br><span class="accent">거래소를 연동</span>하세요</h1>
-    <p class="lead">거래소 계정을 연동하면 보유 자산이 ZKAP 한곳에 모여 실시간 시세를 확인할 수 있습니다. 아래에서 연동할 거래소를 선택하면 단계별 가이드로 이동합니다.</p>
+    <span class="eyebrow"><i data-lucide="book-open" style="width:15px;height:15px;"></i> <span data-i18n="index_eyebrow">거래소 연동 가이드</span></span>
+    <h1 data-i18n="index_h1">ZKAP 지갑에<br><span class="accent">거래소를 연동</span>하세요</h1>
+    <p class="lead" data-i18n="index_lead">거래소 계정을 연동하면 보유 자산이 ZKAP 한곳에 모여 실시간 시세를 확인할 수 있습니다. 아래에서 연동할 거래소를 선택하면 단계별 가이드로 이동합니다.</p>
   </header>
 
   <!-- 거래소 목록 -->
   <section class="section">
     <div class="section-head">
       <span class="sn">EXCHANGES</span>
-      <h2>거래소 선택</h2>
+      <h2 data-i18n="index_section_h2">거래소 선택</h2>
       <span class="line"></span>
     </div>
-    <p class="section-sub">현재 연동을 지원하는 거래소 목록입니다.</p>
+    <p class="section-sub" data-i18n="index_section_sub">현재 연동을 지원하는 거래소 목록입니다.</p>
 
     <div class="grid">
 
       <!-- 바이낸스: 실제 가이드 연결 -->
       <a class="card" href="binance_guide.html">
-        <div class="logo"><img src="images/binance.png" alt="Binance"></div>
-        <h3>바이낸스 (Binance)</h3>
-        <p>세계 최대 규모의 거래소. 패스키 로그인 전환 포함 단계별 연동 안내.</p>
+        <div class="logo"><img src="images/binance/binance.png?v=2" alt="Binance"></div>
+        <h3 data-i18n="card_binance_title">바이낸스 (Binance)</h3>
+        <p data-i18n="card_binance_desc">세계 최대 규모의 거래소. 패스키 로그인 전환 포함 단계별 연동 안내.</p>
         <div class="meta">
-          <span><i data-lucide="list-checks"></i> 전체 13단계</span>
-          <span><i data-lucide="clock"></i> 약 3분</span>
+          <span><i data-lucide="list-checks"></i> <span data-i18n="card_binance_steps">전체 13단계</span></span>
+          <span><i data-lucide="clock"></i> <span data-i18n="card_binance_time">약 3분</span></span>
         </div>
-        <span class="go">연동 가이드 보기 <i data-lucide="arrow-right"></i></span>
+        <span class="go"><span data-i18n="card_binance_go">연동 가이드 보기</span> <i data-lucide="arrow-right"></i></span>
       </a>
 
-      <!-- 바이비트: 준비중 (가이드 추가 시 아래 div를 a로 바꾸고 href 연결, tag-soon·soon 제거) -->
+      <!-- OKX: 실제 가이드 연결 -->
+      <a class="card" href="okx_guide.html">
+        <div class="logo"><img src="images/okx/okx.svg" alt="OKX"></div>
+        <h3 data-i18n="card_okx_title">OKX</h3>
+        <p data-i18n="card_okx_desc">글로벌 거래량 Top 3 거래소. 휴대폰·얼굴 인증을 포함한 단계별 연동 안내.</p>
+        <div class="meta">
+          <span><i data-lucide="list-checks"></i> <span data-i18n="card_okx_steps">전체 10단계</span></span>
+          <span><i data-lucide="clock"></i> <span data-i18n="card_okx_time">약 3분</span></span>
+        </div>
+        <span class="go"><span data-i18n="card_okx_go">연동 가이드 보기</span> <i data-lucide="arrow-right"></i></span>
+      </a>
+
+      <!-- 코인베이스: 실제 가이드 연결 -->
+      <a class="card" href="coinbase_guide.html">
+        <div class="logo"><img src="images/coinbase/coinbase.jpg?v=1" alt="Coinbase"></div>
+        <h3 data-i18n="card_coinbase_title">코인베이스 (Coinbase)</h3>
+        <p data-i18n="card_coinbase_desc">미국 최대 거래소. 이메일 로그인과 문자 인증을 포함한 단계별 연동 안내.</p>
+        <div class="meta">
+          <span><i data-lucide="list-checks"></i> <span data-i18n="card_coinbase_steps">전체 12단계</span></span>
+          <span><i data-lucide="clock"></i> <span data-i18n="card_coinbase_time">약 3분</span></span>
+        </div>
+        <span class="go"><span data-i18n="card_coinbase_go">연동 가이드 보기</span> <i data-lucide="arrow-right"></i></span>
+      </a>
+
+      <!-- 바이빗: 실제 가이드 연결 -->
+      <a class="card" href="bybit_guide.html">
+        <div class="logo"><img src="images/bybit/bybit.png?v=1" alt="Bybit"></div>
+        <h3 data-i18n="card_bybit_title">바이빗 (Bybit)</h3>
+        <p data-i18n="card_bybit_desc">글로벌 파생상품 거래소. 패스키 삭제 사전 준비를 포함한 단계별 연동 안내.</p>
+        <div class="meta">
+          <span><i data-lucide="list-checks"></i> <span data-i18n="card_bybit_steps">전체 5단계</span></span>
+          <span><i data-lucide="clock"></i> <span data-i18n="card_bybit_time">약 3분</span></span>
+        </div>
+        <span class="go"><span data-i18n="card_bybit_go">연동 가이드 보기</span> <i data-lucide="arrow-right"></i></span>
+      </a>
+
+      <!-- 준비중 거래소 추가 시: 아래 div를 a로 바꾸고 href 연결, tag-soon·soon 제거 -->
       <!-- <div class="card soon">
         <span class="tag-soon">준비중</span>
         <div class="logo" style="background:rgba(247,166,0,.12);">
@@ -202,9 +248,9 @@ a.card:hover .go i{transform:translateX(4px);}
   </section>
 
   <footer class="foot">
-    <img src="images/zkap-wordmark.svg" alt="ZKAP">
+    <img src="images/zkap-wordmark.svg?v=2" alt="ZKAP">
     <span class="sp"></span>
-    <span>거래소 연동 가이드 · 본 문서는 ZKAP 사용자 안내용입니다.</span>
+    <span data-i18n="footer_index">거래소 연동 가이드 · 본 문서는 ZKAP 사용자 안내용입니다.</span>
   </footer>
 
 </div>
@@ -212,5 +258,6 @@ a.card:hover .go i{transform:translateX(4px);}
 <script>
   if(window.lucide){ lucide.createIcons(); }
 </script>
+<script src="locales.js"></script>
 </body>
 </html>

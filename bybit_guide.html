@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko" data-page="bybit">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZKAP · 바이빗 거래소 연동 가이드</title>
+<meta name="description" content="ZKAP 지갑에 바이빗 계정을 연동하는 방법을 단계별로 안내합니다.">
+<link rel="icon" href="images/zkap-wordmark.svg?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --p-white:#fff; --p-black:#000;
+  --p-blue-20:#001d6b; --p-blue-45:#0050db; --p-blue-50:#0060f0; --p-blue-55:#0a64ff;
+  --p-blue-90:#bdceff; --p-blue-95:#e0eaff; --p-blue-99:#f5f8ff;
+  --p-grey-15:#131825; --p-grey-30:#3d4551; --p-grey-40:#525966; --p-grey-50:#68717d;
+  --p-grey-60:#808893; --p-grey-70:#9298a0; --p-grey-90:#bfc3ca; --p-grey-95:#d8dbdf;
+  --p-grey-96:#e0e2e6; --p-grey-97:#e8eaed; --p-grey-98:#f4f4f6; --p-grey-99:#f6f7f8;
+  --p-orange-30:#963c08; --p-orange-50:#f06800; --p-orange-95:#fff1db; --p-orange-99:#fffbf5;
+  --p-green-30:#0b6f46; --p-green-50:#15a866; --p-green-95:#d8f8e6;
+  --p-bybit:#f7a600;
+  --content-strong:var(--p-grey-15); --content-default:var(--p-grey-30);
+  --content-secondary:var(--p-grey-50); --content-neutral:var(--p-grey-60);
+  --surface:var(--p-white); --surface-alt:var(--p-grey-99);
+  --border:var(--p-grey-95);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --shadow-sm:0 2px 4px 0 rgba(16,23,38,.08);
+  --shadow-md:0 6px 18px 0 rgba(16,23,38,.10);
+  --shadow-phone:0 18px 48px -12px rgba(16,23,38,.34);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font); background:var(--surface-alt); color:var(--content-default);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all; line-height:1.5;
+}
+img{display:block;max-width:100%;}
+a{color:var(--p-blue-50);text-decoration:none;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.82); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1080px; margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; gap:14px;
+}
+.topbar img.wordmark{height:24px;}
+.topbar .divider{width:1px;height:20px;background:var(--border);}
+.topbar .crumb{font-size:14px;font-weight:500;color:var(--content-secondary);}
+.topbar .ex-chip{
+  margin-left:auto; display:inline-flex; align-items:center; gap:8px;
+  background:var(--surface-alt); border:1px solid var(--border);
+  border-radius:9999px; padding:6px 14px 6px 8px; font-size:13px; font-weight:600; color:var(--content-default);
+}
+.topbar .ex-chip img{width:22px;height:22px;border-radius:9999px;}
+.lang-toggle{display:inline-flex;background:var(--surface-alt);border:1px solid var(--border);border-radius:9999px;padding:3px;gap:2px;margin-left:10px;}
+.lang-toggle button{border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--content-secondary);padding:5px 13px;border-radius:9999px;line-height:1;transition:color .15s ease, background .15s ease, box-shadow .15s ease;}
+.lang-toggle button.active{background:var(--surface);color:var(--p-blue-50);box-shadow:var(--shadow-sm);}
+.lang-toggle button:hover:not(.active){color:var(--content-strong);}
+
+/* ---------- wrap ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px;}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 40px;}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--p-blue-50);
+  background:var(--p-blue-99);border:1px solid var(--p-blue-95);
+  padding:6px 13px;border-radius:9999px;margin-bottom:22px;
+}
+.hero h1{
+  font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-0.5px;
+  color:var(--content-strong);margin:0 0 18px;
+}
+.hero h1 .accent{color:var(--p-bybit);}
+.hero p.lead{font-size:18px;line-height:1.6;color:var(--content-secondary);max-width:640px;margin:0;}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.hero .meta .pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:11px 16px;font-size:14px;font-weight:500;color:var(--content-default);box-shadow:var(--shadow-sm);
+}
+.hero .meta .pill i{width:17px;height:17px;color:var(--p-blue-50);}
+.hero .meta .pill b{font-weight:700;color:var(--content-strong);}
+
+/* ---------- key callout ---------- */
+.keybox{
+  background:linear-gradient(135deg,#fff7e6 0%, var(--p-orange-99) 100%);
+  border:1px solid #f3d49a; border-radius:20px; padding:28px 30px;
+  display:flex; gap:20px; align-items:flex-start; box-shadow:var(--shadow-sm);
+}
+.keybox .kicon{
+  flex:none;width:46px;height:46px;border-radius:13px;background:var(--p-bybit);
+  display:grid;place-items:center; box-shadow:0 4px 12px -2px rgba(247,166,0,.55);
+}
+.keybox .kicon i{width:24px;height:24px;color:#1a1300;}
+.keybox h2{font-size:19px;font-weight:700;color:var(--content-strong);margin:0 0 8px;}
+.keybox p{font-size:15px;line-height:1.65;color:var(--p-orange-30);margin:0;}
+.keybox p b{font-weight:700;}
+.keybox .tag{
+  display:inline-block;background:var(--p-bybit);color:#1a1300;font-weight:700;
+  font-size:13px;padding:2px 9px;border-radius:7px;margin:0 1px;
+}
+
+/* ---------- section header ---------- */
+.section{margin-top:64px;}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:8px;}
+.section-head .sn{
+  font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--p-blue-50);
+  background:var(--p-blue-99);border:1px solid var(--p-blue-95);border-radius:9999px;
+  padding:6px 14px;white-space:nowrap;
+}
+.section-head h2{font-size:26px;font-weight:700;letter-spacing:-0.3px;color:var(--content-strong);}
+.section-head .line{flex:1;height:1px;background:var(--border);}
+.section-sub{font-size:15px;color:var(--content-neutral);margin:0 0 30px;}
+
+/* ---------- step ---------- */
+.step{
+  display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:32px;margin-bottom:24px;box-shadow:var(--shadow-sm);
+}
+.step.flip{grid-template-columns:1fr 280px;}
+.step.flip .shot{order:2;}
+.phone{
+  position:relative;
+  width:248px;margin:0 auto;border-radius:30px;overflow:hidden;
+  border:7px solid var(--p-grey-15);box-shadow:var(--shadow-phone);background:var(--p-grey-15);
+}
+.phone img{width:100%;display:block;}
+.phone .hl{
+  position:absolute;border:2.5px solid #ff4d5e;border-radius:11px;
+  box-shadow:0 0 0 1.5px rgba(255,77,94,.18), 0 0 7px 0 rgba(255,77,94,.35);
+  pointer-events:none;
+}
+.phone .hl.pill{border-radius:11px;}
+.phone .hl.sq{border-radius:7px;}
+.body .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:12px;background:var(--p-blue-50);color:#fff;
+  font-size:18px;font-weight:700;margin-bottom:16px;box-shadow:0 4px 12px -2px rgba(0,96,240,.45);
+}
+.body h3{font-size:22px;font-weight:700;letter-spacing:-0.3px;color:var(--content-strong);margin:0 0 12px;}
+.body p{font-size:16px;line-height:1.7;color:var(--content-default);margin:0;}
+.body p + p{margin-top:12px;}
+.kbd{
+  display:inline-block;background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:7px;padding:1px 8px;font-size:14px;font-weight:600;color:var(--content-strong);
+  white-space:nowrap;
+}
+.kbd.bybit{background:#fff3dc;border-color:#f0d18f;color:#7a5200;}
+.kbd.blue{background:var(--p-blue-99);border-color:var(--p-blue-95);color:var(--p-blue-45);}
+
+/* inline tip / warn */
+.note{
+  margin-top:18px;border-radius:14px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;
+  font-size:14px;line-height:1.6;
+}
+.note i{width:18px;height:18px;flex:none;margin-top:1px;}
+.note.tip{background:var(--surface-alt);border:1px solid var(--border);color:var(--content-secondary);}
+.note.tip i{color:var(--p-blue-50);}
+.note.warn{background:var(--p-orange-95);border:1px solid #f3d49a;color:var(--p-orange-30);}
+.note.warn i{color:var(--p-orange-50);}
+.note.warn b{color:var(--p-orange-30);}
+.note.ok{background:var(--p-green-95);border:1px solid #a8e6c6;color:var(--p-green-30);}
+.note.ok i{color:var(--p-green-50);}
+
+/* critical step accent */
+.step.critical{border:2px solid var(--p-bybit);box-shadow:0 10px 30px -8px rgba(247,166,0,.30);}
+.step.critical .num{background:var(--p-bybit);color:#1a1300;box-shadow:0 4px 12px -2px rgba(247,166,0,.5);}
+.step.critical .badge-crit{
+  display:inline-flex;align-items:center;gap:6px;background:var(--p-bybit);color:#1a1300;
+  font-size:12px;font-weight:700;letter-spacing:.03em;padding:4px 11px;border-radius:9999px;margin-bottom:14px;
+}
+.step.critical .badge-crit i{width:14px;height:14px;}
+
+/* preparation section (passkey removal) */
+.prep .section-head .sn{color:#7a5200;background:#fff3dc;border-color:#f0d18f;}
+.prep .body .num{background:var(--p-bybit);color:#1a1300;box-shadow:0 4px 12px -2px rgba(247,166,0,.45);}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:72px;padding-top:32px;border-top:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  font-size:13px;color:var(--content-neutral);
+}
+.foot img{height:18px;opacity:.85;}
+.foot .sp{flex:1;}
+
+@media (max-width:760px){
+  .hero{padding:44px 0 32px;}
+  .hero h1{font-size:32px;}
+  .step,.step.flip{grid-template-columns:1fr;gap:26px;}
+  .step.flip .shot{order:0;}
+  .section-head{flex-wrap:wrap;}
+  .section-head h2{font-size:22px;}
+  .keybox{flex-direction:column;gap:14px;padding:22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <img class="wordmark" src="images/zkap-wordmark.svg?v=2" alt="ZKAP">
+    <div class="divider"></div>
+    <span class="crumb" data-i18n="crumb">거래소 연동 가이드</span>
+    <span class="ex-chip"><img src="images/bybit/bybit.png?v=1" alt="Bybit"><span data-i18n="bybit_ex_chip">바이빗</span></span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko">KO</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="eyebrow"><i data-lucide="book-open" style="width:15px;height:15px;"></i> <span data-i18n="bybit_eyebrow">단계별 연동 가이드</span></span>
+    <h1 data-i18n="bybit_h1">ZKAP에서 <span class="accent">바이빗</span> 거래소<br>연동하기</h1>
+    <p class="lead" data-i18n="bybit_lead">ZKAP 지갑에 바이빗 계정을 연동하면 보유 자산이 한곳에 모여 실시간 시세 확인이 가능합니다. 아래 순서대로 따라 하면 약 5분 안에 연동을 마칠 수 있어요.</p>
+    <div class="meta">
+      <span class="pill"><i data-lucide="list-checks"></i> <span data-i18n="bybit_pill_steps">전체 <b>9단계</b></span></span>
+      <span class="pill"><i data-lucide="clock"></i> <span data-i18n="bybit_pill_time">소요 시간 <b>약 5분</b></span></span>
+      <span class="pill"><i data-lucide="smartphone"></i> <span data-i18n="bybit_pill_req">ZKAP 앱 · 바이빗 계정 필요</span></span>
+    </div>
+  </header>
+
+  <!-- KEY CALLOUT -->
+  <div class="keybox">
+    <div class="kicon"><i data-lucide="key-round"></i></div>
+    <div>
+      <h2 data-i18n="bybit_keybox_h2">가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요</h2>
+      <p data-i18n="bybit_keybox_p">ZKAP은 바이빗에 <b>아이디 / 비밀번호로 로그인</b>해 잔액을 안전하게 불러옵니다. 바이빗에 <b>패스키(Passkey) 로그인</b>이 설정되어 있으면 연동 중 인증 화면을 통과하지 못해 <b>연동을 끝까지 진행할 수 없습니다.</b> 연동을 시작하기 전에 아래 <b>‘사전 준비’</b> 순서대로 <b>바이빗 패스키를 먼저 삭제</b>해 두세요. 패스키가 없다면 사전 준비는 건너뛰고 <b>STEP 1</b>부터 진행하면 됩니다.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 사전 준비 · 패스키 삭제 ===================== -->
+  <section class="section prep">
+    <div class="section-head">
+      <span class="sn" data-i18n="bybit_pk_sn">사전 준비</span>
+      <h2 data-i18n="bybit_pk_h2">바이빗 패스키 미리 삭제하기</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_pk_sub">로그인 중 패스키 인증 화면 때문에 막히지 않으려면, 연동을 시작하기 전에 바이빗 앱에서 패스키를 삭제해 두는 것이 가장 확실합니다. 아래 순서대로 패스키를 삭제한 뒤 STEP 1부터 진행하세요.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-01-home.jpg?v=2" alt="바이빗 앱 홈"><span class="hl sq" style="left:4.5%;top:0.5%;width:9.5%;height:4.2%;"></span></div></div>
+      <div class="body">
+        <span class="num">1</span>
+        <h3 data-i18n="bybit_pk1_h3">바이빗 앱에서 시작</h3>
+        <p data-i18n="bybit_pk1_p">바이빗 앱을 열고 왼쪽 상단의 <span class="kbd">프로필</span> 아이콘을 눌러 계정 메뉴를 엽니다.</p>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-02-profile.jpg?v=2" alt="계정 메뉴"><span class="hl" style="left:3%;top:8.35%;width:94%;height:10.6%;"></span></div></div>
+      <div class="body">
+        <span class="num">2</span>
+        <h3 data-i18n="bybit_pk2_h3">User Center 열기</h3>
+        <p data-i18n="bybit_pk2_p">계정 메뉴가 열리면 맨 위의 <b>내 프로필(닉네임 · UID)</b> 영역을 눌러 <b>User Center</b> 화면으로 들어갑니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-03-user-center.jpg?v=2" alt="User Center 화면"><span class="hl" style="left:3%;top:56.98%;width:94%;height:4.57%;"></span></div></div>
+      <div class="body">
+        <span class="num">3</span>
+        <h3 data-i18n="bybit_pk3_h3">‘Security(보안)’ 선택</h3>
+        <p data-i18n="bybit_pk3_p"><b>User Center</b> 의 <b>My info</b> 탭에서 <span class="kbd">Security</span> (보안) 항목을 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-04-security.jpg?v=2" alt="보안 설정 화면"><span class="hl" style="left:3%;top:52.41%;width:94%;height:4.78%;"></span></div></div>
+      <div class="body">
+        <span class="num">4</span>
+        <h3 data-i18n="bybit_pk4_h3">‘Passkeys’ 선택</h3>
+        <p data-i18n="bybit_pk4_p"><b>Security</b> 화면의 목록에서 <span class="kbd bybit">Passkeys</span> 를 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step critical">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-05-passkey-list.jpg?v=2" alt="등록된 패스키 삭제"><span class="hl sq" style="left:85%;top:14.28%;width:8.5%;height:3.74%;"></span></div></div>
+      <div class="body">
+        <span class="badge-crit"><i data-lucide="trash-2"></i> <span data-i18n="bybit_pk5_badge">핵심 단계</span></span>
+        <span class="num">5</span>
+        <h3 data-i18n="bybit_pk5_h3">등록된 패스키 삭제</h3>
+        <p data-i18n="bybit_pk5_p">등록된 패스키(예: <b>Google Password Manager #1</b>) 오른쪽의 <span class="kbd">삭제(휴지통)</span> 아이콘을 누릅니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_pk5_note">패스키를 삭제해도 <b>바이빗 계정은 그대로 유지</b>됩니다. 이후 이메일·비밀번호와 OTP 등 다른 인증으로 로그인할 수 있어요.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-06-delete-confirm.jpg?v=2" alt="패스키 삭제 확인 창"><span class="hl pill" style="left:15.5%;top:56.77%;width:69%;height:5.82%;"></span></div></div>
+      <div class="body">
+        <span class="num">6</span>
+        <h3 data-i18n="bybit_pk6_h3">‘Confirm’ 눌러 삭제 확인</h3>
+        <p data-i18n="bybit_pk6_p"><b>‘Delete Passkey’</b> 확인 창이 뜨면 내용을 확인한 뒤 <span class="kbd bybit">Confirm</span> 을 누릅니다.</p>
+        <div class="note warn"><i data-lucide="alert-triangle"></i><span data-i18n="bybit_pk6_note"><b>주의 —</b> 보안을 위해 패스키 삭제 후 <b>24시간 동안</b> 온체인 출금 · 내부 이체 · 법정화폐 출금 · Bybit 카드 결제 · P2P 거래가 <b>일시 제한</b>됩니다. 출금 계획이 있다면 일정을 고려해 진행하세요.</span></div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-07-verification.jpg?v=2" alt="보안 인증 — 이메일 코드 받기"><span class="hl" style="left:5%;top:25.08%;width:90%;height:6.23%;"></span></div></div>
+      <div class="body">
+        <span class="num">7</span>
+        <h3 data-i18n="bybit_pk7_h3">보안 인증 — 이메일 코드 받기</h3>
+        <p data-i18n="bybit_pk7_p"><b>‘Security Verification’</b> 창이 올라옵니다. 이메일 입력란 오른쪽의 <span class="kbd bybit">Get Code</span> 를 누르면 가려진 이메일 주소로 <b>6자리 인증 코드</b>가 전송됩니다.</p>
+        <div class="note tip"><i data-lucide="mail"></i><span data-i18n="bybit_pk7_note">메일이 보이지 않으면 스팸함도 확인해 보세요.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-08-verification-code.jpg?v=2" alt="인증 코드 입력 후 확인"><span class="hl pill" style="left:5%;top:48.46%;width:90%;height:6.03%;"></span></div></div>
+      <div class="body">
+        <span class="num">8</span>
+        <h3 data-i18n="bybit_pk8_h3">코드 입력 후 ‘Confirm’</h3>
+        <p data-i18n="bybit_pk8_p">이메일로 받은 <b>6자리 코드</b>를 입력하고, 아래 <b>Google Authenticator</b> 칸에는 OTP 앱의 <b>6자리 코드</b>를 입력한 뒤 <span class="kbd bybit">Confirm</span> 을 누릅니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_pk8_note">Google 2FA를 사용하지 않는 계정이면 이메일 코드만 요구될 수 있어요. 화면에 보이는 항목을 모두 입력하면 됩니다.</span></div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/pk-09-removed.jpg?v=2" alt="패스키 삭제 완료"><span class="hl sq" style="left:26%;top:36.41%;width:48%;height:3.95%;"></span></div></div>
+      <div class="body">
+        <span class="num">9</span>
+        <h3 data-i18n="bybit_pk9_h3">삭제 완료 확인</h3>
+        <p data-i18n="bybit_pk9_p">패스키가 모두 삭제되면 <b>‘No Passkeys Available’</b> 화면으로 바뀝니다. 이제 로그인 시 패스키 인증이 요구되지 않으니, <b>STEP 1</b>부터 연동을 진행하세요.</p>
+        <div class="note ok"><i data-lucide="check-circle-2"></i><span data-i18n="bybit_pk9_note">패스키가 삭제되면 이메일·비밀번호 로그인이 정상적으로 동작합니다.</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== SECTION 1 ===================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="sn">STEP 1–3</span>
+      <h2 data-i18n="bybit_sec1_h2">ZKAP에서 바이빗 선택하기</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_sec1_sub">ZKAP 앱에서 연동할 거래소로 바이빗을 고르고 연동을 시작합니다.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/01-zkap-home.jpg?v=1" data-src-ko="images/bybit/01-zkap-home.jpg?v=1" data-src-en="images/bybit/01-zkap-home_en.jpg?v=1" alt="ZKAP 홈 화면"><span class="hl pill" data-pos-ko="8.5,46.8,83,6.2" data-pos-en="8.5,46.4,83,6.9" style="left:8.5%;top:46.8%;width:83%;height:6.2%;"></span><span class="hl sq" data-pos-ko="77,88.3,21,5.6" data-pos-en="77,88.3,21,5.6" style="left:77%;top:88.3%;width:21%;height:5.6%;"></span></div></div>
+      <div class="body">
+        <span class="num">1</span>
+        <h3 data-i18n="bybit_step1_h3">ZKAP 홈에서 연동 시작</h3>
+        <p data-i18n="bybit_step1_p">ZKAP 홈 화면 하단의 <span class="kbd">더보기 ☰</span> 버튼을 누릅니다. 또는 <span class="kbd blue">거래소 연동하기</span> 버튼을 눌러도 됩니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_step1_note">아직 연동된 거래소가 없으면 총 자산이 <b>0원</b>으로 표시됩니다.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/02-menu.jpg?v=1" data-src-ko="images/bybit/02-menu.jpg?v=1" data-src-en="images/bybit/02-menu_en.jpg?v=1" alt="더보기 메뉴"><span class="hl pill" style="left:3.5%;top:11.4%;width:79%;height:7.2%;"></span></div></div>
+      <div class="body">
+        <span class="num">2</span>
+        <h3 data-i18n="bybit_step2_h3">‘거래소 연동 관리’ 선택</h3>
+        <p data-i18n="bybit_step2_p">더보기 메뉴가 열리면 <b>내 자산</b> 항목에서 <span class="kbd">거래소 연동 관리</span> 를 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/03-exchange-list.jpg?v=1" data-src-ko="images/bybit/03-exchange-list.jpg?v=1" data-src-en="images/bybit/03-exchange-list_en.jpg?v=1" alt="거래소 목록"><span class="hl" data-pos-ko="51,55.6,45.5,20.5" data-pos-en="51.5,56.3,44.5,20.6" style="left:51%;top:55.6%;width:45.5%;height:20.5%;"></span></div></div>
+      <div class="body">
+        <span class="num">3</span>
+        <h3 data-i18n="bybit_step3_h3">거래소 목록에서 ‘바이빗’ 선택</h3>
+        <p data-i18n="bybit_step3_p">연동 가능한 거래소 목록이 나타납니다. 그중 <span class="kbd bybit">바이빗</span> 을 선택한 뒤, 안내에 따라 바이빗 <b>이메일 · 비밀번호</b>로 로그인을 진행하세요.</p>
+        <div class="note tip"><i data-lucide="key-round"></i><span data-i18n="bybit_step3_note">사전 준비에서 패스키를 미리 삭제해 두었다면 로그인 과정이 막힘 없이 진행됩니다.</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== SECTION · 바이빗 로그인 ===================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="sn">STEP 4–7</span>
+      <h2 data-i18n="bybit_login_h2">바이빗 로그인 &amp; 보안 인증</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_login_sub">거래소 목록에서 바이빗을 선택하면 바이빗 로그인 화면이 열립니다. 이메일·비밀번호로 로그인하고 보안 인증까지 마치면 연동이 진행됩니다.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-01-email.jpg?v=1" alt="바이빗 이메일 입력 화면"><span class="hl pill" style="left:3.5%;top:43.8%;width:93%;height:6.2%;"></span></div></div>
+      <div class="body">
+        <span class="num">4</span>
+        <h3 data-i18n="bybit_login1_h3">이메일 입력</h3>
+        <p data-i18n="bybit_login1_p">바이빗 로그인 화면이 열리면 <b>Email</b> 탭에서 가입한 <b>이메일 주소</b>를 입력하고 <span class="kbd bybit">Next</span> 를 누릅니다.</p>
+        <div class="note tip"><i data-lucide="key-round"></i><span data-i18n="bybit_login1_note">‘Log in with passkey’가 아니라 <b>이메일로 로그인</b>하세요. 사전 준비에서 패스키를 삭제해 두었다면 이 화면이 막힘 없이 진행됩니다.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-02-password.jpg?v=1" alt="바이빗 비밀번호 입력 화면"><span class="hl pill" style="left:3.5%;top:51.2%;width:93%;height:6.2%;"></span><span class="hl pill" style="left:3.5%;top:62.9%;width:93%;height:6.3%;"></span></div></div>
+      <div class="body">
+        <span class="num">5</span>
+        <h3 data-i18n="bybit_login2_h3">비밀번호 입력 후 로그인</h3>
+        <p data-i18n="bybit_login2_p">이메일을 확인한 뒤 <b>Password</b> 칸에 비밀번호를 입력하고 <span class="kbd bybit">Log in</span> 을 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-03-puzzle.jpg?v=1" alt="바이빗 슬라이드 퍼즐 보안 확인"><span class="hl pill" style="left:9.5%;top:64.3%;width:24%;height:7.4%;"></span></div></div>
+      <div class="body">
+        <span class="num">6</span>
+        <h3 data-i18n="bybit_login3_h3">슬라이드 퍼즐 인증</h3>
+        <p data-i18n="bybit_login3_p"><b>‘Slide to complete the puzzle’</b> 보안 확인이 나타나면 왼쪽의 <span class="kbd bybit">슬라이더</span> 를 오른쪽으로 밀어 퍼즐 조각을 맞춥니다.</p>
+        <div class="note tip"><i data-lucide="refresh-cw"></i><span data-i18n="bybit_login3_note">퍼즐이 어긋나면 아래 <b>새로고침</b> 아이콘을 눌러 다시 시도할 수 있어요.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-04-2fa.jpg?v=1" alt="바이빗 보안 인증 — Google 2FA 코드 입력"><span class="hl sq" style="left:13%;top:54.3%;width:74%;height:6.6%;"></span></div></div>
+      <div class="body">
+        <span class="num">7</span>
+        <h3 data-i18n="bybit_login4_h3">보안 인증 (Google 2FA)</h3>
+        <p data-i18n="bybit_login4_p"><b>‘Security Verification’</b> 창이 뜨면 <b>Google Authenticator(2FA)</b> 앱의 <b>6자리 코드</b>를 입력합니다. 6자리를 모두 입력하면 자동으로 다음 단계로 넘어갑니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_login4_note">계정 보안 설정에 따라 이메일 인증 코드 등 다른 인증이 추가로 요구될 수 있어요. 화면 안내에 따라 입력하면 됩니다.</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== SECTION 2 ===================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="sn">STEP 8–9</span>
+      <h2 data-i18n="bybit_sec2_h2">연동 완료</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_sec2_sub">바이빗 로그인과 보안 인증을 마치면 연동이 완료되고, ZKAP에서 바이빗 자산을 바로 확인할 수 있습니다.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/12-welcome.jpg?v=1" data-src-ko="images/bybit/12-welcome.jpg?v=1" data-src-en="images/bybit/12-welcome_en.jpg?v=1" alt="연동 완료 환영 화면"><span class="hl pill" data-pos-ko="3,88.5,94,6.3" data-pos-en="3,87.5,94,6.9" style="left:3%;top:88.5%;width:94%;height:6.3%;"></span></div></div>
+      <div class="body">
+        <span class="num">8</span>
+        <h3 data-i18n="bybit_step4_h3">연동 완료 화면</h3>
+        <p data-i18n="bybit_step4_p">인증을 모두 마치면 <b>‘환영합니다! 🎉 이제 스마트한 거래를 시작하세요’</b> 화면이 나타납니다. 하단의 <span class="kbd blue">거래 시작하기</span> 버튼을 누릅니다.</p>
+        <div class="note ok"><i data-lucide="party-popper"></i><span data-i18n="bybit_step4_note">여기까지 오면 바이빗 연동이 정상적으로 완료된 것입니다.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/13-connected.jpg?v=2" data-src-ko="images/bybit/13-connected.jpg?v=2" data-src-en="images/bybit/13-connected_en.jpg?v=2" alt="연동 후 자산 표시"><span class="hl sq" data-pos-ko="7,45.3,62,5" data-pos-en="7.5,45.9,66,3.8" style="left:7%;top:45.3%;width:62%;height:5%;"></span></div></div>
+      <div class="body">
+        <span class="num">9</span>
+        <h3 data-i18n="bybit_step5_h3">자산 확인</h3>
+        <p data-i18n="bybit_step5_p">ZKAP 홈으로 돌아오면 <b>총 자산</b>에 바이빗 보유 자산이 합산되어 표시되고, 자산 목록에서 코인별 보유 현황을 확인할 수 있습니다.</p>
+      </div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <img src="images/zkap-wordmark.svg?v=2" alt="ZKAP">
+    <span class="sp"></span>
+    <span data-i18n="footer_bybit">바이빗 거래소 연동 가이드 · 본 문서는 ZKAP 사용자 안내용입니다.</span>
+  </footer>
+
+</div>
+
+<script>
+  if(window.lucide){ lucide.createIcons(); }
+</script>
+<script src="locales.js"></script>
+</body>
+</html>
