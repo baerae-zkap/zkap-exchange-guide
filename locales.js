@@ -39,11 +39,11 @@ window.I18N = {
     guide_pill_req: `ZKAP 앱 · 바이낸스 계정 필요`,
 
     keybox_h2: `가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요`,
-    keybox_p: `ZKAP은 바이낸스에 <b>아이디 / 비밀번호로 로그인</b>해 잔액을 안전하게 불러옵니다. 바이낸스에 <b>패스키(Passkey) 로그인</b>이 설정되어 있으면 연동 중 인증 화면을 통과하지 못해 <b>연동을 끝까지 진행할 수 없습니다.</b> 연동을 시작하기 전에 아래 <b>‘사전 준비’</b> 순서대로 <b>바이낸스 패스키를 먼저 삭제</b>해 두세요. (이미 로그인 도중 패스키 화면을 만났다면 <span class="tag">My Passkeys Are Not Available</span> 을 눌러 전환할 수도 있어요 — <b>STEP 7</b> 참고)`,
+    keybox_p: `바이낸스 로그인 화면에는 <b>Passkey · Google · Apple</b> 같은 간편 로그인 버튼이 있습니다. 하지만 ZKAP 연동은 <b>이메일(ID) + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. 간편 로그인 버튼은 누르지 마세요. 패스키 인증 화면이 뜨면 <b>STEP 7</b>에서 <span class="tag">My Passkeys Are Not Available</span> 을 눌러 비밀번호 로그인으로 전환하면 됩니다 (STEP 7 참고).`,
 
-    prep_sn: `사전 준비`,
-    prep_h2: `바이낸스 패스키 미리 삭제하기`,
-    prep_sub: `로그인 중 패스키 인증 화면 때문에 막히지 않으려면, 연동을 시작하기 전에 바이낸스 앱에서 패스키를 삭제해 두는 것이 가장 확실합니다. 아래 순서대로 패스키를 삭제한 뒤 STEP 1부터 진행하세요.`,
+    prep_sn: `선택 사항`,
+    prep_h2: `패스키를 삭제하면 다음 로그인이 더 편해요`,
+    prep_sub: `ZKAP 연동은 아이디·비밀번호 로그인으로만 진행돼요. 바이낸스에 패스키가 남아 있으면 로그인할 때마다 STEP 7(패스키 인증 건너뛰기)을 거쳐야 합니다. 바이낸스 앱에서 패스키를 한 번 삭제해 두면 다음 로그인부터 이 단계가 사라져 더 빠르고 편하게 연동할 수 있어요. (지금 연동 중이라면 이번 연동을 마친 뒤에 진행하세요.)`,
     prep1_h3: `바이낸스 앱에서 시작`,
     prep1_p: `바이낸스 앱을 열고 왼쪽 상단의 <span class="kbd">메뉴 ☰</span> 아이콘을 눌러 메뉴를 엽니다.`,
     prep2_h3: `계정 정보 열기`,
@@ -57,8 +57,8 @@ window.I18N = {
     prep5_p: `등록된 패스키(예: <b>Google Password Manager</b>) 오른쪽의 <span class="kbd">삭제(휴지통)</span> 아이콘을 눌러 패스키를 삭제합니다. 확인 창이 뜨면 그대로 삭제를 진행하세요.`,
     prep5_note: `패스키를 삭제해도 <b>바이낸스 계정은 그대로 유지</b>됩니다. 이후 이메일·비밀번호와 OTP 등 다른 인증으로 로그인할 수 있어요.`,
     prep6_h3: `삭제 완료 확인`,
-    prep6_p: `패스키가 모두 삭제되면 <b>‘Log in without passwords’</b> 안내(패스키 미등록) 화면으로 바뀝니다. 이제 로그인 시 패스키 인증이 요구되지 않으니, <b>STEP 1</b>부터 비밀번호 로그인으로 연동을 진행하세요.`,
-    prep6_note: `패스키를 미리 삭제했다면 로그인 중 <b>STEP 7(패스키 인증 건너뛰기)</b>은 거치지 않아도 됩니다.`,
+    prep6_p: `패스키가 모두 삭제되면 <b>‘Log in without passwords’</b> 안내(패스키 미등록) 화면으로 바뀝니다. 이제 로그인할 때 패스키 인증이 요구되지 않아요.`,
+    prep6_note: `이렇게 패스키를 삭제해두면 다음 로그인부터는 <b>STEP 7(패스키 인증 건너뛰기)</b>을 거치지 않고 바로 비밀번호로 로그인할 수 있어요.`,
 
     sec1_h2: `ZKAP에서 바이낸스 선택하기`,
     sec1_sub: `ZKAP 앱에서 연동할 거래소로 바이낸스를 고르고 연동을 시작합니다.`,
@@ -87,6 +87,7 @@ window.I18N = {
     step6_p1: `바이낸스 계정에 패스키가 설정되어 있으면 <b>‘Verify with passkey’</b> 화면이 뜨면서 인증에 실패합니다(Verification failed). 이는 정상적인 흐름이에요.`,
     step6_p2: `이때 <span class="kbd">Try again</span> 이 아니라, 그 아래의 <span class="kbd binance">My Passkeys Are Not Available</span> 을 눌러 <b>비밀번호 로그인으로 전환</b>합니다.`,
     step6_note: `이 버튼을 눌러야 다음 단계인 비밀번호 입력 화면으로 넘어갈 수 있습니다.`,
+    step6_tip: `매번 이 과정이 번거롭다면, 아래 <b>‘패스키를 삭제하면 다음 로그인이 더 편해요’</b> 안내대로 바이낸스 패스키를 한 번 삭제해 두면 다음부터 이 단계를 건너뛸 수 있어요.`,
     step7_h3: `비밀번호 입력`,
     step7_p: `<b>‘Enter your password’</b> 화면에 가려진 이메일 주소가 표시됩니다. 본인 계정이 맞는지 확인한 뒤 바이낸스 <b>비밀번호</b>를 입력하고 <span class="kbd binance">Continue</span> 를 누릅니다.`,
 
@@ -144,7 +145,7 @@ window.I18N = {
     okx_pill_req: `ZKAP 앱 · OKX 계정 필요`,
 
     okx_keybox_h2: `가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요`,
-    okx_keybox_p: `OKX 로그인 화면에는 <b>Passkey · Google · Apple · Telegram</b> 같은 간편 로그인 버튼이 있습니다. 하지만 ZKAP 연동은 <b>Email / Sub-account 탭에서 이메일 + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. 간편 로그인 버튼은 누르지 마세요. (자세한 내용은 <b>STEP 5</b> 참고) 또한 OKX에 <b>패스키(Passkey)</b>가 등록되어 있어 로그인이 막힌다면, 아래 <b>‘사전 준비’</b>에서 패스키를 먼저 삭제하세요.`,
+    okx_keybox_p: `OKX 로그인 화면에는 <b>Passkey · Google · Apple · Telegram</b> 같은 간편 로그인 버튼이 있습니다. 하지만 ZKAP 연동은 기본 <b>Phone</b> 탭 대신 <b>Email / Sub-account 탭에서 이메일 + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. <b>간편 로그인 버튼은 누르지 마세요</b> (STEP 5 참고).`,
 
     okx_sec1_h2: `ZKAP에서 OKX 선택하기`,
     okx_sec1_sub: `ZKAP 앱에서 연동할 거래소로 OKX를 고르고 연동을 시작합니다.`,
@@ -185,10 +186,10 @@ window.I18N = {
     okx_step10_p: `ZKAP 홈으로 돌아오면 <b>총 자산</b>에 OKX 보유 자산이 합산되어 표시되고, 자산 목록에서 코인별 보유 현황(테더 · 이더리움 등)을 확인할 수 있습니다.`,
 
     /* okx_guide.html — 사전 준비: 패스키 삭제 */
-    okx_pk_sn: `사전 준비`,
+    okx_pk_sn: `선택 사항`,
     okx_pk_crit_badge: `핵심 단계`,
-    okx_pk_sec_h2: `OKX 패스키 미리 삭제하기`,
-    okx_pk_sec_sub: `OKX에 패스키가 등록되어 있으면 이메일·비밀번호 로그인이 막힐 수 있습니다. 그럴 때는 연동을 시작하기 전에 아래 순서로 패스키를 먼저 삭제하세요. 패스키가 없다면 이 단계는 건너뛰고 STEP 1부터 진행하세요.`,
+    okx_pk_sec_h2: `패스키를 삭제하면 다음 로그인이 더 편해요`,
+    okx_pk_sec_sub: `ZKAP 연동은 이메일·비밀번호 로그인으로만 진행돼요. OKX에 패스키가 남아 있으면 간편 로그인 버튼을 피해 Email / Sub-account 탭을 골라야 하고, 패스키가 이메일 로그인을 막는 경우도 있습니다. OKX 앱에서 패스키를 한 번 삭제해 두면 다음 로그인부터 더 깔끔하게 연동할 수 있어요. (지금 연동 중이라면 이번 연동을 마친 뒤에 진행하세요.)`,
     okx_pk_keybox_h2: `왜 필요한가요?`,
     okx_pk_keybox_p: `OKX 계정에 <b>패스키(Passkey)</b>가 설정되어 있으면 로그인 시 패스키 인증이 우선 적용되어, ZKAP 연동에 필요한 <b>이메일 + 비밀번호 로그인</b>이 진행되지 않을 수 있습니다. 이럴 때는 OKX 앱에서 패스키를 먼저 삭제한 뒤 STEP 5의 이메일 로그인으로 다시 시도하세요.`,
     okx_pk_step1_h3: `User Center → Security → Passkeys`,
@@ -211,7 +212,7 @@ window.I18N = {
     okx_pk_step6_h3: `셀피 촬영`,
     okx_pk_step6_p: `안내(<b>정면 얼굴 노출 · 밝은 곳 · 카메라 청결</b>)를 확인하고 <span class="kbd okx">Next</span> 를 눌러 셀피를 촬영합니다.`,
     okx_pk_step7_h3: `삭제 완료`,
-    okx_pk_step7_p: `<b>‘No passkey yet?’</b> 화면이 나타나면 패스키가 정상적으로 삭제된 것입니다. 이제 STEP 5로 돌아가 <b>이메일 + 비밀번호</b>로 로그인해 ZKAP 연동을 이어서 진행하세요.`,
+    okx_pk_step7_p: `<b>‘No passkey yet?’</b> 화면이 나타나면 패스키가 정상적으로 삭제된 것입니다. 이제 다음 로그인부터는 Email / Sub-account 탭에서 바로 <b>이메일·비밀번호</b>로 로그인할 수 있어요.`,
     okx_pk_step7_note: `패스키가 모두 삭제되면 이메일·비밀번호 로그인이 정상적으로 동작합니다.`,
 
     /* coinbase_guide.html */
@@ -227,11 +228,11 @@ window.I18N = {
     coinbase_pill_req: `ZKAP 앱 · 코인베이스 계정 필요`,
 
     coinbase_keybox_h2: `가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요`,
-    coinbase_keybox_p: `코인베이스에 <b>패스키(Passkey)</b>가 설정되어 있으면 ZKAP 연동 중 <b>‘Confirm your passkey’</b> 화면에서 막힐 수 있습니다. 가장 확실한 방법은 연동을 시작하기 전에 아래 <b>‘사전 준비’</b> 순서대로 <b>코인베이스 패스키를 먼저 삭제</b>한 뒤 <b>이메일 / 비밀번호 로그인</b>으로 진행하는 것입니다. (이미 로그인 도중 패스키 화면을 만났다면 <b>OR USE ANOTHER METHOD</b> 아래의 <span class="tag">Password</span> · <span class="tag">Text message</span> 로 전환할 수도 있어요 — <b>STEP 6 · 8</b> 참고)`,
+    coinbase_keybox_p: `코인베이스 로그인 중에는 <b>‘Sign in with passkey’</b> 같은 패스키(Passkey) 버튼이 나타납니다. 하지만 ZKAP 연동은 <b>이메일 + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. 패스키 버튼은 누르지 마세요. <b>‘Confirm your passkey’</b> 화면이 뜨면 <b>OR USE ANOTHER METHOD</b> 아래의 <span class="tag">Password</span> · <span class="tag">Text message</span> 로 전환하면 됩니다 (STEP 6 · 8 참고).`,
 
-    coinbase_prep_sn: `사전 준비`,
-    coinbase_prep_h2: `코인베이스 패스키 미리 삭제하기`,
-    coinbase_prep_sub: `로그인 중 ‘Confirm your passkey’ 화면 때문에 막히지 않으려면, 연동을 시작하기 전에 코인베이스 앱에서 패스키를 삭제해 두는 것이 가장 확실합니다. 아래 순서대로 패스키를 삭제한 뒤 STEP 1부터 진행하세요.`,
+    coinbase_prep_sn: `선택 사항`,
+    coinbase_prep_h2: `패스키를 삭제하면 다음 로그인이 더 편해요`,
+    coinbase_prep_sub: `ZKAP 연동은 이메일·비밀번호 로그인으로만 진행돼요. 코인베이스에 패스키가 남아 있으면 로그인할 때마다 ‘Confirm your passkey’ 화면에서 다른 방법(STEP 6·8)을 골라야 합니다. 코인베이스 앱에서 패스키를 한 번 삭제해 두면 다음 로그인부터 이 화면이 사라져 더 빠르고 편하게 연동할 수 있어요. (지금 연동 중이라면 이번 연동을 마친 뒤에 진행하세요.)`,
     coinbase_prep1_h3: `코인베이스 앱에서 시작`,
     coinbase_prep1_p: `코인베이스 앱을 열고 왼쪽 상단의 <span class="kbd">☰ 메뉴</span> 아이콘을 누릅니다.`,
     coinbase_prep2_h3: `계정 설정 열기`,
@@ -252,8 +253,8 @@ window.I18N = {
     coinbase_prep8_p: `<b>‘Confirm your passkey’</b> 화면이 나오면 <b>OR USE ANOTHER METHOD</b> 아래에 나오는 인증 방식 중 아무거나 사용해 인증하면 됩니다. 여기서는 <span class="kbd">Text message</span> 를 사용했습니다.`,
     coinbase_prep8_note: `<span class="kbd">Authenticator</span>, <span class="kbd">Push notification</span>, <span class="kbd">Text message</span> 중 본인이 쓰기 편한 방식을 고르면 돼요.`,
     coinbase_prep9_h3: `삭제 완료 확인`,
-    coinbase_prep9_p: `패스키가 삭제되면 토글이 <b>Off</b> 로 바뀌고 <b>‘Passkey removed’</b> 안내와 보안 알림이 표시됩니다. 이제 로그인 시 패스키 인증이 요구되지 않으니, <b>STEP 1</b>부터 비밀번호 로그인으로 연동을 진행하세요.`,
-    coinbase_prep9_note: `패스키를 미리 삭제했다면 로그인 중 <b>STEP 6 · 8</b>(패스키 대신 다른 방법 선택)은 거치지 않아도 됩니다.`,
+    coinbase_prep9_p: `패스키가 삭제되면 토글이 <b>Off</b> 로 바뀌고 <b>‘Passkey removed’</b> 안내와 보안 알림이 표시됩니다. 이제 다음 로그인부터는 ‘Confirm your passkey’ 화면 없이 바로 비밀번호로 로그인할 수 있어요.`,
+    coinbase_prep9_note: `이렇게 패스키를 삭제해두면 다음 로그인부터는 <b>STEP 6 · 8</b>(패스키 대신 다른 방법 선택)을 거치지 않아도 돼요.`,
 
     coinbase_sec1_h2: `ZKAP에서 코인베이스 선택하기`,
     coinbase_sec1_sub: `ZKAP 앱에서 연동할 거래소로 코인베이스를 고르고 연동을 시작합니다.`,
@@ -320,11 +321,11 @@ window.I18N = {
     bybit_pill_req: `ZKAP 앱 · 바이빗 계정 필요`,
 
     bybit_keybox_h2: `가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요`,
-    bybit_keybox_p: `ZKAP은 바이빗에 <b>아이디 / 비밀번호로 로그인</b>해 잔액을 안전하게 불러옵니다. 바이빗에 <b>패스키(Passkey) 로그인</b>이 설정되어 있으면 연동 중 인증 화면을 통과하지 못해 <b>연동을 끝까지 진행할 수 없습니다.</b> 연동을 시작하기 전에 아래 <b>‘사전 준비’</b> 순서대로 <b>바이빗 패스키를 먼저 삭제</b>해 두세요. 패스키가 없다면 사전 준비는 건너뛰고 <b>STEP 1</b>부터 진행하면 됩니다.`,
+    bybit_keybox_p: `바이빗 로그인 화면에는 <b>Passkey · Google · Apple</b> 같은 간편 로그인 버튼이 있습니다. 하지만 ZKAP 연동은 <b>Email 탭에서 이메일 + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. <span class="tag">Log in with passkey</span> 등 간편 로그인 버튼은 누르지 마세요 (STEP 4 참고).`,
 
-    bybit_pk_sn: `사전 준비`,
-    bybit_pk_h2: `바이빗 패스키 미리 삭제하기`,
-    bybit_pk_sub: `로그인 중 패스키 인증 화면 때문에 막히지 않으려면, 연동을 시작하기 전에 바이빗 앱에서 패스키를 삭제해 두는 것이 가장 확실합니다. 아래 순서대로 패스키를 삭제한 뒤 STEP 1부터 진행하세요.`,
+    bybit_pk_sn: `선택 사항`,
+    bybit_pk_h2: `패스키를 삭제하면 다음 로그인이 더 편해요`,
+    bybit_pk_sub: `ZKAP 연동은 아이디·비밀번호 로그인으로만 진행돼요. 바이빗에 패스키가 남아 있으면 로그인할 때마다 ‘Log in with passkey’ 대신 이메일 로그인을 골라야 합니다. 바이빗 앱에서 패스키를 한 번 삭제해 두면 다음 로그인부터 더 깔끔하게 연동할 수 있어요. (지금 연동 중이라면 이번 연동을 마친 뒤에 진행하세요.)`,
     bybit_pk1_h3: `바이빗 앱에서 시작`,
     bybit_pk1_p: `바이빗 앱을 열고 왼쪽 상단의 <span class="kbd">프로필</span> 아이콘을 눌러 계정 메뉴를 엽니다.`,
     bybit_pk2_h3: `User Center 열기`,
@@ -347,7 +348,7 @@ window.I18N = {
     bybit_pk8_p: `이메일로 받은 <b>6자리 코드</b>를 입력하고, 아래 <b>Google Authenticator</b> 칸에는 OTP 앱의 <b>6자리 코드</b>를 입력한 뒤 <span class="kbd bybit">Confirm</span> 을 누릅니다.`,
     bybit_pk8_note: `Google 2FA를 사용하지 않는 계정이면 이메일 코드만 요구될 수 있어요. 화면에 보이는 항목을 모두 입력하면 됩니다.`,
     bybit_pk9_h3: `삭제 완료 확인`,
-    bybit_pk9_p: `패스키가 모두 삭제되면 <b>‘No Passkeys Available’</b> 화면으로 바뀝니다. 이제 로그인 시 패스키 인증이 요구되지 않으니, <b>STEP 1</b>부터 연동을 진행하세요.`,
+    bybit_pk9_p: `패스키가 모두 삭제되면 <b>‘No Passkeys Available’</b> 화면으로 바뀝니다. 이제 다음 로그인부터는 ‘Log in with passkey’ 화면 없이 바로 이메일·비밀번호로 로그인할 수 있어요.`,
     bybit_pk9_note: `패스키가 삭제되면 이메일·비밀번호 로그인이 정상적으로 동작합니다.`,
 
     bybit_sec1_h2: `ZKAP에서 바이빗 선택하기`,
@@ -359,13 +360,13 @@ window.I18N = {
     bybit_step2_p: `더보기 메뉴가 열리면 <b>내 자산</b> 항목에서 <span class="kbd">거래소 연동 관리</span> 를 누릅니다.`,
     bybit_step3_h3: `거래소 목록에서 ‘바이빗’ 선택`,
     bybit_step3_p: `연동 가능한 거래소 목록이 나타납니다. 그중 <span class="kbd bybit">바이빗</span> 을 선택한 뒤, 안내에 따라 바이빗 <b>이메일 · 비밀번호</b>로 로그인을 진행하세요.`,
-    bybit_step3_note: `사전 준비에서 패스키를 미리 삭제해 두었다면 로그인 과정이 막힘 없이 진행됩니다.`,
+    bybit_step3_note: `로그인 화면에서는 ‘Log in with passkey’가 아니라 <b>이메일·비밀번호</b>로 로그인하면 돼요.`,
 
     bybit_login_h2: `바이빗 로그인 & 보안 인증`,
     bybit_login_sub: `거래소 목록에서 바이빗을 선택하면 바이빗 로그인 화면이 열립니다. 이메일·비밀번호로 로그인하고 보안 인증까지 마치면 연동이 진행됩니다.`,
     bybit_login1_h3: `이메일 입력`,
     bybit_login1_p: `바이빗 로그인 화면이 열리면 <b>Email</b> 탭에서 가입한 <b>이메일 주소</b>를 입력하고 <span class="kbd bybit">Next</span> 를 누릅니다.`,
-    bybit_login1_note: `‘Log in with passkey’가 아니라 <b>이메일로 로그인</b>하세요. 사전 준비에서 패스키를 삭제해 두었다면 이 화면이 막힘 없이 진행됩니다.`,
+    bybit_login1_note: `‘Log in with passkey’가 아니라 <b>이메일로 로그인</b>하세요. 매번 번거롭다면 아래 <b>‘패스키를 삭제하면 다음 로그인이 더 편해요’</b> 안내대로 패스키를 삭제해 둘 수 있어요.`,
     bybit_login2_h3: `비밀번호 입력 후 로그인`,
     bybit_login2_p: `이메일을 확인한 뒤 <b>Password</b> 칸에 비밀번호를 입력하고 <span class="kbd bybit">Log in</span> 을 누릅니다.`,
     bybit_login3_h3: `슬라이드 퍼즐 인증`,
@@ -416,11 +417,11 @@ window.I18N = {
     guide_pill_req: `Requires ZKAP app & Binance account`,
 
     keybox_h2: `Most important — log in with your email (ID) + password`,
-    keybox_p: `ZKAP loads your balances by <b>logging into Binance with your email / password</b>. So if <b>Passkey login</b> is set up on Binance, you won't be able to clear the verification screen and <b>the connection can't be completed.</b> Before you start, remove your <b>Binance passkey first</b> by following the <b>'Preparation'</b> steps below. (If you already hit a passkey screen mid-login, you can also tap <span class="tag">My Passkeys Are Not Available</span> to switch — see <b>STEP 7</b>.)`,
+    keybox_p: `The Binance login screen has shortcut buttons like <b>Passkey · Google · Apple</b>. But the ZKAP connection only works if you log in with your <b>email (ID) + password</b>. Don't tap the shortcut login buttons. If a passkey verification screen appears, tap <span class="tag">My Passkeys Are Not Available</span> at <b>STEP 7</b> to switch to password login (see STEP 7).`,
 
-    prep_sn: `Preparation`,
-    prep_h2: `Remove your Binance passkey first`,
-    prep_sub: `To avoid getting stuck at a passkey verification screen during login, the surest approach is to remove your passkey in the Binance app before you start. Delete the passkey as shown below, then begin from STEP 1.`,
+    prep_sn: `Optional`,
+    prep_h2: `Delete your passkey for easier logins next time`,
+    prep_sub: `The ZKAP connection only works with email + password login. If a passkey remains on Binance, you'll have to go through STEP 7 (skip passkey verification) every time you log in. Remove the passkey once in the Binance app and this step disappears from your next login — making future connections faster and easier. (If you're connecting right now, do this after you finish.)`,
     prep1_h3: `Start in the Binance app`,
     prep1_p: `Open the Binance app and tap the <span class="kbd">menu ☰</span> icon at the top left to open the menu.`,
     prep2_h3: `Open Account Info`,
@@ -434,8 +435,8 @@ window.I18N = {
     prep5_p: `Tap the <span class="kbd">delete (trash)</span> icon to the right of the registered passkey (e.g. <b>Google Password Manager</b>) to remove it. If a confirmation dialog appears, go ahead and delete.`,
     prep5_note: `Deleting the passkey <b>does not affect your Binance account</b> — you can still log in with your email, password, OTP, and other 2FA methods.`,
     prep6_h3: `Confirm the passkey is gone`,
-    prep6_p: `Once all passkeys are deleted, the screen changes to the <b>'Log in without passwords'</b> intro (no passkey registered). Login will no longer ask for a passkey, so go back to <b>STEP 1</b> and connect using password login.`,
-    prep6_note: `If you removed the passkey in advance, you can skip <b>STEP 7 (skip passkey verification)</b> during login.`,
+    prep6_p: `Once all passkeys are deleted, the screen changes to the <b>'Log in without passwords'</b> intro (no passkey registered). Login will no longer ask for a passkey.`,
+    prep6_note: `With the passkey removed, your next logins skip <b>STEP 7 (skip passkey verification)</b> and go straight to password login.`,
 
     sec1_h2: `Select Binance in ZKAP`,
     sec1_sub: `In the ZKAP app, choose Binance as the exchange to connect and start the connection.`,
@@ -464,6 +465,7 @@ window.I18N = {
     step6_p1: `If your Binance account has a passkey set up, a <b>'Verify with passkey'</b> screen appears and verification fails ("Verification failed"). This is the expected flow.`,
     step6_p2: `Instead of <span class="kbd">Try again</span>, tap <span class="kbd binance">My Passkeys Are Not Available</span> below it to <b>switch to password login</b>.`,
     step6_note: `You must tap this button to move on to the next step — the password entry screen.`,
+    step6_tip: `If this gets tedious every time, delete your Binance passkey as shown in <b>'Delete your passkey for easier logins next time'</b> below to skip this step from next time on.`,
     step7_h3: `Enter your password`,
     step7_p: `The <b>'Enter your password'</b> screen shows your masked email address. Confirm it's your account, then enter your Binance <b>password</b> and tap <span class="kbd binance">Continue</span>.`,
 
@@ -521,7 +523,7 @@ window.I18N = {
     okx_pill_req: `Requires ZKAP app & OKX account`,
 
     okx_keybox_h2: `Most important — log in with your email (ID) + password`,
-    okx_keybox_p: `The OKX login screen has shortcut buttons like <b>Passkey · Google · Apple · Telegram</b>. But the ZKAP connection only works if you log in via the <b>Email / Sub-account tab with your email + password</b>. Don't tap the shortcut login buttons. (See <b>STEP 5</b> for details.) Also, if a <b>passkey</b> registered on OKX blocks email login, remove it first in <b>'Preparation'</b> below.`,
+    okx_keybox_p: `The OKX login screen has shortcut buttons like <b>Passkey · Google · Apple · Telegram</b>. But the ZKAP connection only works if you log in via the <b>Email / Sub-account tab with your email + password</b> instead of the default <b>Phone</b> tab. <b>Don't tap the shortcut login buttons</b> (see STEP 5).`,
 
     okx_sec1_h2: `Select OKX in ZKAP`,
     okx_sec1_sub: `In the ZKAP app, choose OKX as the exchange to connect and start the connection.`,
@@ -562,10 +564,10 @@ window.I18N = {
     okx_step10_p: `Back on the ZKAP home, your OKX holdings are added to your <b>total assets</b>, and you can see each coin's balance (Tether, Ethereum, etc.) in the asset list.`,
 
     /* okx_guide.html — preparation: remove passkey */
-    okx_pk_sn: `Preparation`,
+    okx_pk_sn: `Optional`,
     okx_pk_crit_badge: `Key step`,
-    okx_pk_sec_h2: `Remove your OKX passkey first`,
-    okx_pk_sec_sub: `If a passkey is registered on OKX, it can block email + password login. In that case, remove the passkey first — before you start connecting — by following the steps below. If you don't have a passkey, skip this and start from STEP 1.`,
+    okx_pk_sec_h2: `Delete your passkey for easier logins next time`,
+    okx_pk_sec_sub: `The ZKAP connection only works with email + password login. If a passkey remains on OKX, you'll have to avoid the shortcut buttons and pick the Email / Sub-account tab every time — and a passkey can sometimes block email login. Remove the passkey once in the OKX app and your next logins get cleaner. (If you're connecting right now, do this after you finish.)`,
     okx_pk_keybox_h2: `Why is this needed?`,
     okx_pk_keybox_p: `If a <b>passkey</b> is set up on your OKX account, passkey verification takes priority at login, which can prevent the <b>email + password login</b> required for the ZKAP connection. In that case, remove the passkey in the OKX app first, then try the email login in STEP 5 again.`,
     okx_pk_step1_h3: `User Center → Security → Passkeys`,
@@ -588,7 +590,7 @@ window.I18N = {
     okx_pk_step6_h3: `Take a selfie`,
     okx_pk_step6_p: `Review the guidance (<b>full face visible · well-lit area · clean camera</b>) and tap <span class="kbd okx">Next</span> to take a selfie.`,
     okx_pk_step7_h3: `Removal complete`,
-    okx_pk_step7_p: `When the <b>'No passkey yet?'</b> screen appears, the passkey has been removed successfully. Now go back to STEP 5 and log in with your <b>email + password</b> to continue the ZKAP connection.`,
+    okx_pk_step7_p: `When the <b>'No passkey yet?'</b> screen appears, the passkey has been removed successfully. From your next login on, you can log in with your <b>email + password</b> directly on the Email / Sub-account tab.`,
     okx_pk_step7_note: `Once all passkeys are removed, email + password login works normally.`,
 
     /* coinbase_guide.html */
@@ -604,11 +606,11 @@ window.I18N = {
     coinbase_pill_req: `Requires ZKAP app & Coinbase account`,
 
     coinbase_keybox_h2: `Most important — log in with your email (ID) + password`,
-    coinbase_keybox_p: `If you have a <b>passkey</b> set up on Coinbase, you may get stuck at the <b>'Confirm your passkey'</b> screen during the ZKAP connection. The safest approach is to <b>remove your Coinbase passkey first</b> by following the <b>'Preparation'</b> steps below, then proceed with <b>email / password login</b>. (If you already hit a passkey screen mid-login, you can also switch via <span class="tag">Password</span> · <span class="tag">Text message</span> under <b>OR USE ANOTHER METHOD</b> — see <b>STEP 6 · 8</b>.)`,
+    coinbase_keybox_p: `During Coinbase login, a passkey button like <b>'Sign in with passkey'</b> appears. But the ZKAP connection only works if you log in with your <b>email + password</b>. Don't tap the passkey button. When the <b>'Confirm your passkey'</b> screen appears, switch via <span class="tag">Password</span> · <span class="tag">Text message</span> under <b>OR USE ANOTHER METHOD</b> (see STEP 6 · 8).`,
 
-    coinbase_prep_sn: `Preparation`,
-    coinbase_prep_h2: `Remove your Coinbase passkey first`,
-    coinbase_prep_sub: `To avoid getting stuck at the 'Confirm your passkey' screen during login, the surest approach is to remove your passkey in the Coinbase app before you start. Delete the passkey as shown below, then begin from STEP 1.`,
+    coinbase_prep_sn: `Optional`,
+    coinbase_prep_h2: `Delete your passkey for easier logins next time`,
+    coinbase_prep_sub: `The ZKAP connection only works with email + password login. If a passkey remains on Coinbase, you'll have to choose another method (STEP 6·8) at the 'Confirm your passkey' screen every time. Remove the passkey once in the Coinbase app and that screen disappears from your next login — making future connections faster and easier. (If you're connecting right now, do this after you finish.)`,
     coinbase_prep1_h3: `Start in the Coinbase app`,
     coinbase_prep1_p: `Open the Coinbase app and tap the <span class="kbd">☰ menu</span> icon at the top left.`,
     coinbase_prep2_h3: `Open account settings`,
@@ -629,8 +631,8 @@ window.I18N = {
     coinbase_prep8_p: `When the <b>'Confirm your passkey'</b> screen appears, verify using any of the methods listed under <b>OR USE ANOTHER METHOD</b>. Here we used <span class="kbd">Text message</span>.`,
     coinbase_prep8_note: `Pick whichever is easiest for you — <span class="kbd">Authenticator</span>, <span class="kbd">Push notification</span>, or <span class="kbd">Text message</span>.`,
     coinbase_prep9_h3: `Confirm the passkey is gone`,
-    coinbase_prep9_p: `Once the passkey is removed, the toggle switches to <b>Off</b> and a <b>'Passkey removed'</b> notice with a security alert appears. Login will no longer ask for a passkey, so go to <b>STEP 1</b> and connect using password login.`,
-    coinbase_prep9_note: `If you removed the passkey in advance, you can skip <b>STEP 6 · 8</b> (choosing another method instead of passkey) during login.`,
+    coinbase_prep9_p: `Once the passkey is removed, the toggle switches to <b>Off</b> and a <b>'Passkey removed'</b> notice with a security alert appears. From your next login on, you can log in with your password directly, without the 'Confirm your passkey' screen.`,
+    coinbase_prep9_note: `With the passkey removed, your next logins skip <b>STEP 6 · 8</b> (choosing another method instead of passkey).`,
 
     coinbase_sec1_h2: `Select Coinbase in ZKAP`,
     coinbase_sec1_sub: `In the ZKAP app, choose Coinbase as the exchange to connect and start the connection.`,
@@ -697,11 +699,11 @@ window.I18N = {
     bybit_pill_req: `Requires ZKAP app & Bybit account`,
 
     bybit_keybox_h2: `Most important — log in with your email (ID) + password`,
-    bybit_keybox_p: `ZKAP loads your balances by <b>logging into Bybit with your email / password</b>. So if <b>Passkey login</b> is set up on Bybit, you won't be able to clear the verification screen and <b>the connection can't be completed.</b> Before you start, remove your <b>Bybit passkey first</b> by following the <b>'Preparation'</b> steps below. If you don't have a passkey, skip the preparation and start from <b>STEP 1</b>.`,
+    bybit_keybox_p: `The Bybit login screen has shortcut buttons like <b>Passkey · Google · Apple</b>. But the ZKAP connection only works if you log in with your <b>email + password on the Email tab</b>. Don't tap shortcut login buttons like <span class="tag">Log in with passkey</span> (see STEP 4).`,
 
-    bybit_pk_sn: `Preparation`,
-    bybit_pk_h2: `Remove your Bybit passkey first`,
-    bybit_pk_sub: `To avoid getting stuck at a passkey verification screen during login, the surest approach is to remove your passkey in the Bybit app before you start. Delete the passkey as shown below, then begin from STEP 1.`,
+    bybit_pk_sn: `Optional`,
+    bybit_pk_h2: `Delete your passkey for easier logins next time`,
+    bybit_pk_sub: `The ZKAP connection only works with email + password login. If a passkey remains on Bybit, you'll have to pick email login instead of 'Log in with passkey' every time. Remove the passkey once in the Bybit app and your next logins get cleaner. (If you're connecting right now, do this after you finish.)`,
     bybit_pk1_h3: `Start in the Bybit app`,
     bybit_pk1_p: `Open the Bybit app and tap the <span class="kbd">profile</span> icon at the top left to open the account menu.`,
     bybit_pk2_h3: `Open the User Center`,
@@ -724,7 +726,7 @@ window.I18N = {
     bybit_pk8_p: `Enter the <b>6-digit code</b> from your email and, in the <b>Google Authenticator</b> field below, the <b>6-digit code</b> from your OTP app, then tap <span class="kbd bybit">Confirm</span>.`,
     bybit_pk8_note: `If your account doesn't use Google 2FA, only the email code may be required. Just complete every field shown on screen.`,
     bybit_pk9_h3: `Confirm the passkey is gone`,
-    bybit_pk9_p: `Once all passkeys are deleted, the screen changes to <b>'No Passkeys Available'</b>. Login will no longer ask for a passkey, so start the connection from <b>STEP 1</b>.`,
+    bybit_pk9_p: `Once all passkeys are deleted, the screen changes to <b>'No Passkeys Available'</b>. From your next login on, you can log in with email + password directly, without the 'Log in with passkey' screen.`,
     bybit_pk9_note: `Once the passkey is removed, email + password login works normally.`,
 
     bybit_sec1_h2: `Select Bybit in ZKAP`,
@@ -736,13 +738,13 @@ window.I18N = {
     bybit_step2_p: `When the More menu opens, under <b>My Assets</b> tap <span class="kbd">Manage exchange connections</span>.`,
     bybit_step3_h3: `Select 'Bybit' from the exchange list`,
     bybit_step3_p: `A list of connectable exchanges appears. Select <span class="kbd bybit">Bybit</span>, then follow the prompts and log in with your Bybit <b>email · password</b>.`,
-    bybit_step3_note: `If you removed your passkey in the preparation steps, the login flow proceeds without getting stuck.`,
+    bybit_step3_note: `On the login screen, log in with your <b>email and password</b> — not 'Log in with passkey'.`,
 
     bybit_login_h2: `Bybit login & security verification`,
     bybit_login_sub: `Selecting Bybit from the exchange list opens the Bybit login screen. Log in with your email and password and finish the security verification to proceed with the connection.`,
     bybit_login1_h3: `Enter your email`,
     bybit_login1_p: `When the Bybit login screen opens, on the <b>Email</b> tab enter your registered <b>email address</b> and tap <span class="kbd bybit">Next</span>.`,
-    bybit_login1_note: `Log in with <b>email</b>, not ‘Log in with passkey’. If you removed your passkey in the preparation steps, this screen proceeds without getting stuck.`,
+    bybit_login1_note: `Log in with <b>email</b>, not ‘Log in with passkey’. If it gets tedious every time, you can delete the passkey as shown in <b>‘Delete your passkey for easier logins next time’</b> below.`,
     bybit_login2_h3: `Enter password and log in`,
     bybit_login2_p: `After confirming your email, enter your password in the <b>Password</b> field and tap <span class="kbd bybit">Log in</span>.`,
     bybit_login3_h3: `Slide puzzle verification`,

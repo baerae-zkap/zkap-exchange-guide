@@ -237,18 +237,137 @@ a{color:var(--p-blue-50);text-decoration:none;}
     <div class="kicon"><i data-lucide="key-round"></i></div>
     <div>
       <h2 data-i18n="bybit_keybox_h2">가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요</h2>
-      <p data-i18n="bybit_keybox_p">ZKAP은 바이빗에 <b>아이디 / 비밀번호로 로그인</b>해 잔액을 안전하게 불러옵니다. 바이빗에 <b>패스키(Passkey) 로그인</b>이 설정되어 있으면 연동 중 인증 화면을 통과하지 못해 <b>연동을 끝까지 진행할 수 없습니다.</b> 연동을 시작하기 전에 아래 <b>‘사전 준비’</b> 순서대로 <b>바이빗 패스키를 먼저 삭제</b>해 두세요. 패스키가 없다면 사전 준비는 건너뛰고 <b>STEP 1</b>부터 진행하면 됩니다.</p>
+      <p data-i18n="bybit_keybox_p">바이빗 로그인 화면에는 <b>Passkey · Google · Apple</b> 같은 간편 로그인 버튼이 있습니다. 하지만 ZKAP 연동은 <b>Email 탭에서 이메일 + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. <span class="tag">Log in with passkey</span> 등 간편 로그인 버튼은 누르지 마세요 (STEP 4 참고).</p>
     </div>
   </div>
+
+  <!-- ===================== SECTION 1 ===================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="sn">STEP 1–3</span>
+      <h2 data-i18n="bybit_sec1_h2">ZKAP에서 바이빗 선택하기</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_sec1_sub">ZKAP 앱에서 연동할 거래소로 바이빗을 고르고 연동을 시작합니다.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/01-zkap-home.jpg?v=1" data-src-ko="images/bybit/01-zkap-home.jpg?v=1" data-src-en="images/bybit/01-zkap-home_en.jpg?v=1" alt="ZKAP 홈 화면"><span class="hl pill" data-pos-ko="8.5,46.8,83,6.2" data-pos-en="8.5,46.4,83,6.9" style="left:8.5%;top:46.8%;width:83%;height:6.2%;"></span><span class="hl sq" data-pos-ko="77,88.3,21,5.6" data-pos-en="77,88.3,21,5.6" style="left:77%;top:88.3%;width:21%;height:5.6%;"></span></div></div>
+      <div class="body">
+        <span class="num">1</span>
+        <h3 data-i18n="bybit_step1_h3">ZKAP 홈에서 연동 시작</h3>
+        <p data-i18n="bybit_step1_p">ZKAP 홈 화면 하단의 <span class="kbd">더보기 ☰</span> 버튼을 누릅니다. 또는 <span class="kbd blue">거래소 연동하기</span> 버튼을 눌러도 됩니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_step1_note">아직 연동된 거래소가 없으면 총 자산이 <b>0원</b>으로 표시됩니다.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/02-menu.jpg?v=1" data-src-ko="images/bybit/02-menu.jpg?v=1" data-src-en="images/bybit/02-menu_en.jpg?v=1" alt="더보기 메뉴"><span class="hl pill" style="left:3.5%;top:11.4%;width:79%;height:7.2%;"></span></div></div>
+      <div class="body">
+        <span class="num">2</span>
+        <h3 data-i18n="bybit_step2_h3">‘거래소 연동 관리’ 선택</h3>
+        <p data-i18n="bybit_step2_p">더보기 메뉴가 열리면 <b>내 자산</b> 항목에서 <span class="kbd">거래소 연동 관리</span> 를 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/03-exchange-list.jpg?v=1" data-src-ko="images/bybit/03-exchange-list.jpg?v=1" data-src-en="images/bybit/03-exchange-list_en.jpg?v=1" alt="거래소 목록"><span class="hl" data-pos-ko="51,55.6,45.5,20.5" data-pos-en="51.5,56.3,44.5,20.6" style="left:51%;top:55.6%;width:45.5%;height:20.5%;"></span></div></div>
+      <div class="body">
+        <span class="num">3</span>
+        <h3 data-i18n="bybit_step3_h3">거래소 목록에서 ‘바이빗’ 선택</h3>
+        <p data-i18n="bybit_step3_p">연동 가능한 거래소 목록이 나타납니다. 그중 <span class="kbd bybit">바이빗</span> 을 선택한 뒤, 안내에 따라 바이빗 <b>이메일 · 비밀번호</b>로 로그인을 진행하세요.</p>
+        <div class="note tip"><i data-lucide="key-round"></i><span data-i18n="bybit_step3_note">로그인 화면에서는 ‘Log in with passkey’가 아니라 <b>이메일·비밀번호</b>로 로그인하면 돼요.</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== SECTION · 바이빗 로그인 ===================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="sn">STEP 4–7</span>
+      <h2 data-i18n="bybit_login_h2">바이빗 로그인 &amp; 보안 인증</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_login_sub">거래소 목록에서 바이빗을 선택하면 바이빗 로그인 화면이 열립니다. 이메일·비밀번호로 로그인하고 보안 인증까지 마치면 연동이 진행됩니다.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-01-email.jpg?v=1" alt="바이빗 이메일 입력 화면"><span class="hl pill" style="left:3.5%;top:43.8%;width:93%;height:6.2%;"></span></div></div>
+      <div class="body">
+        <span class="num">4</span>
+        <h3 data-i18n="bybit_login1_h3">이메일 입력</h3>
+        <p data-i18n="bybit_login1_p">바이빗 로그인 화면이 열리면 <b>Email</b> 탭에서 가입한 <b>이메일 주소</b>를 입력하고 <span class="kbd bybit">Next</span> 를 누릅니다.</p>
+        <div class="note tip"><i data-lucide="key-round"></i><span data-i18n="bybit_login1_note">‘Log in with passkey’가 아니라 <b>이메일로 로그인</b>하세요. 매번 번거롭다면 아래 <b>‘패스키를 삭제하면 다음 로그인이 더 편해요’</b> 안내대로 패스키를 삭제해 둘 수 있어요.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-02-password.jpg?v=1" alt="바이빗 비밀번호 입력 화면"><span class="hl pill" style="left:3.5%;top:51.2%;width:93%;height:6.2%;"></span><span class="hl pill" style="left:3.5%;top:62.9%;width:93%;height:6.3%;"></span></div></div>
+      <div class="body">
+        <span class="num">5</span>
+        <h3 data-i18n="bybit_login2_h3">비밀번호 입력 후 로그인</h3>
+        <p data-i18n="bybit_login2_p">이메일을 확인한 뒤 <b>Password</b> 칸에 비밀번호를 입력하고 <span class="kbd bybit">Log in</span> 을 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-03-puzzle.jpg?v=1" alt="바이빗 슬라이드 퍼즐 보안 확인"><span class="hl pill" style="left:9.5%;top:64.3%;width:24%;height:7.4%;"></span></div></div>
+      <div class="body">
+        <span class="num">6</span>
+        <h3 data-i18n="bybit_login3_h3">슬라이드 퍼즐 인증</h3>
+        <p data-i18n="bybit_login3_p"><b>‘Slide to complete the puzzle’</b> 보안 확인이 나타나면 왼쪽의 <span class="kbd bybit">슬라이더</span> 를 오른쪽으로 밀어 퍼즐 조각을 맞춥니다.</p>
+        <div class="note tip"><i data-lucide="refresh-cw"></i><span data-i18n="bybit_login3_note">퍼즐이 어긋나면 아래 <b>새로고침</b> 아이콘을 눌러 다시 시도할 수 있어요.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/login-04-2fa.jpg?v=1" alt="바이빗 보안 인증 — Google 2FA 코드 입력"><span class="hl sq" style="left:13%;top:54.3%;width:74%;height:6.6%;"></span></div></div>
+      <div class="body">
+        <span class="num">7</span>
+        <h3 data-i18n="bybit_login4_h3">보안 인증 (Google 2FA)</h3>
+        <p data-i18n="bybit_login4_p"><b>‘Security Verification’</b> 창이 뜨면 <b>Google Authenticator(2FA)</b> 앱의 <b>6자리 코드</b>를 입력합니다. 6자리를 모두 입력하면 자동으로 다음 단계로 넘어갑니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_login4_note">계정 보안 설정에 따라 이메일 인증 코드 등 다른 인증이 추가로 요구될 수 있어요. 화면 안내에 따라 입력하면 됩니다.</span></div>
+      </div>
+    </article>
+  </section>
+
+
+
+  <!-- ===================== SECTION 2 ===================== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="sn">STEP 8–9</span>
+      <h2 data-i18n="bybit_sec2_h2">연동 완료</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="bybit_sec2_sub">바이빗 로그인과 보안 인증을 마치면 연동이 완료되고, ZKAP에서 바이빗 자산을 바로 확인할 수 있습니다.</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/bybit/12-welcome.jpg?v=1" data-src-ko="images/bybit/12-welcome.jpg?v=1" data-src-en="images/bybit/12-welcome_en.jpg?v=1" alt="연동 완료 환영 화면"><span class="hl pill" data-pos-ko="3,88.5,94,6.3" data-pos-en="3,87.5,94,6.9" style="left:3%;top:88.5%;width:94%;height:6.3%;"></span></div></div>
+      <div class="body">
+        <span class="num">8</span>
+        <h3 data-i18n="bybit_step4_h3">연동 완료 화면</h3>
+        <p data-i18n="bybit_step4_p">인증을 모두 마치면 <b>‘환영합니다! 🎉 이제 스마트한 거래를 시작하세요’</b> 화면이 나타납니다. 하단의 <span class="kbd blue">거래 시작하기</span> 버튼을 누릅니다.</p>
+        <div class="note ok"><i data-lucide="party-popper"></i><span data-i18n="bybit_step4_note">여기까지 오면 바이빗 연동이 정상적으로 완료된 것입니다.</span></div>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/bybit/13-connected.jpg?v=2" data-src-ko="images/bybit/13-connected.jpg?v=2" data-src-en="images/bybit/13-connected_en.jpg?v=2" alt="연동 후 자산 표시"><span class="hl sq" data-pos-ko="7,45.3,62,5" data-pos-en="7.5,45.9,66,3.8" style="left:7%;top:45.3%;width:62%;height:5%;"></span></div></div>
+      <div class="body">
+        <span class="num">9</span>
+        <h3 data-i18n="bybit_step5_h3">자산 확인</h3>
+        <p data-i18n="bybit_step5_p">ZKAP 홈으로 돌아오면 <b>총 자산</b>에 바이빗 보유 자산이 합산되어 표시되고, 자산 목록에서 코인별 보유 현황을 확인할 수 있습니다.</p>
+      </div>
+    </article>
+  </section>
 
   <!-- ===================== 사전 준비 · 패스키 삭제 ===================== -->
   <section class="section prep">
     <div class="section-head">
-      <span class="sn" data-i18n="bybit_pk_sn">사전 준비</span>
-      <h2 data-i18n="bybit_pk_h2">바이빗 패스키 미리 삭제하기</h2>
+      <span class="sn" data-i18n="bybit_pk_sn">선택 사항</span>
+      <h2 data-i18n="bybit_pk_h2">패스키를 삭제하면 다음 로그인이 더 편해요</h2>
       <span class="line"></span>
     </div>
-    <p class="section-sub" data-i18n="bybit_pk_sub">로그인 중 패스키 인증 화면 때문에 막히지 않으려면, 연동을 시작하기 전에 바이빗 앱에서 패스키를 삭제해 두는 것이 가장 확실합니다. 아래 순서대로 패스키를 삭제한 뒤 STEP 1부터 진행하세요.</p>
+    <p class="section-sub" data-i18n="bybit_pk_sub">ZKAP 연동은 아이디·비밀번호 로그인으로만 진행돼요. 바이빗에 패스키가 남아 있으면 로그인할 때마다 ‘Log in with passkey’ 대신 이메일 로그인을 골라야 합니다. 바이빗 앱에서 패스키를 한 번 삭제해 두면 다음 로그인부터 더 깔끔하게 연동할 수 있어요. (지금 연동 중이라면 이번 연동을 마친 뒤에 진행하세요.)</p>
 
     <article class="step">
       <div class="shot"><div class="phone"><img src="images/bybit/pk-01-home.jpg?v=2" alt="바이빗 앱 홈"><span class="hl sq" style="left:4.5%;top:0.5%;width:9.5%;height:4.2%;"></span></div></div>
@@ -332,125 +451,8 @@ a{color:var(--p-blue-50);text-decoration:none;}
       <div class="body">
         <span class="num">9</span>
         <h3 data-i18n="bybit_pk9_h3">삭제 완료 확인</h3>
-        <p data-i18n="bybit_pk9_p">패스키가 모두 삭제되면 <b>‘No Passkeys Available’</b> 화면으로 바뀝니다. 이제 로그인 시 패스키 인증이 요구되지 않으니, <b>STEP 1</b>부터 연동을 진행하세요.</p>
+        <p data-i18n="bybit_pk9_p">패스키가 모두 삭제되면 <b>‘No Passkeys Available’</b> 화면으로 바뀝니다. 이제 다음 로그인부터는 ‘Log in with passkey’ 화면 없이 바로 이메일·비밀번호로 로그인할 수 있어요.</p>
         <div class="note ok"><i data-lucide="check-circle-2"></i><span data-i18n="bybit_pk9_note">패스키가 삭제되면 이메일·비밀번호 로그인이 정상적으로 동작합니다.</span></div>
-      </div>
-    </article>
-  </section>
-
-  <!-- ===================== SECTION 1 ===================== -->
-  <section class="section">
-    <div class="section-head">
-      <span class="sn">STEP 1–3</span>
-      <h2 data-i18n="bybit_sec1_h2">ZKAP에서 바이빗 선택하기</h2>
-      <span class="line"></span>
-    </div>
-    <p class="section-sub" data-i18n="bybit_sec1_sub">ZKAP 앱에서 연동할 거래소로 바이빗을 고르고 연동을 시작합니다.</p>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/bybit/01-zkap-home.jpg?v=1" data-src-ko="images/bybit/01-zkap-home.jpg?v=1" data-src-en="images/bybit/01-zkap-home_en.jpg?v=1" alt="ZKAP 홈 화면"><span class="hl pill" data-pos-ko="8.5,46.8,83,6.2" data-pos-en="8.5,46.4,83,6.9" style="left:8.5%;top:46.8%;width:83%;height:6.2%;"></span><span class="hl sq" data-pos-ko="77,88.3,21,5.6" data-pos-en="77,88.3,21,5.6" style="left:77%;top:88.3%;width:21%;height:5.6%;"></span></div></div>
-      <div class="body">
-        <span class="num">1</span>
-        <h3 data-i18n="bybit_step1_h3">ZKAP 홈에서 연동 시작</h3>
-        <p data-i18n="bybit_step1_p">ZKAP 홈 화면 하단의 <span class="kbd">더보기 ☰</span> 버튼을 누릅니다. 또는 <span class="kbd blue">거래소 연동하기</span> 버튼을 눌러도 됩니다.</p>
-        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_step1_note">아직 연동된 거래소가 없으면 총 자산이 <b>0원</b>으로 표시됩니다.</span></div>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/bybit/02-menu.jpg?v=1" data-src-ko="images/bybit/02-menu.jpg?v=1" data-src-en="images/bybit/02-menu_en.jpg?v=1" alt="더보기 메뉴"><span class="hl pill" style="left:3.5%;top:11.4%;width:79%;height:7.2%;"></span></div></div>
-      <div class="body">
-        <span class="num">2</span>
-        <h3 data-i18n="bybit_step2_h3">‘거래소 연동 관리’ 선택</h3>
-        <p data-i18n="bybit_step2_p">더보기 메뉴가 열리면 <b>내 자산</b> 항목에서 <span class="kbd">거래소 연동 관리</span> 를 누릅니다.</p>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/bybit/03-exchange-list.jpg?v=1" data-src-ko="images/bybit/03-exchange-list.jpg?v=1" data-src-en="images/bybit/03-exchange-list_en.jpg?v=1" alt="거래소 목록"><span class="hl" data-pos-ko="51,55.6,45.5,20.5" data-pos-en="51.5,56.3,44.5,20.6" style="left:51%;top:55.6%;width:45.5%;height:20.5%;"></span></div></div>
-      <div class="body">
-        <span class="num">3</span>
-        <h3 data-i18n="bybit_step3_h3">거래소 목록에서 ‘바이빗’ 선택</h3>
-        <p data-i18n="bybit_step3_p">연동 가능한 거래소 목록이 나타납니다. 그중 <span class="kbd bybit">바이빗</span> 을 선택한 뒤, 안내에 따라 바이빗 <b>이메일 · 비밀번호</b>로 로그인을 진행하세요.</p>
-        <div class="note tip"><i data-lucide="key-round"></i><span data-i18n="bybit_step3_note">사전 준비에서 패스키를 미리 삭제해 두었다면 로그인 과정이 막힘 없이 진행됩니다.</span></div>
-      </div>
-    </article>
-  </section>
-
-  <!-- ===================== SECTION · 바이빗 로그인 ===================== -->
-  <section class="section">
-    <div class="section-head">
-      <span class="sn">STEP 4–7</span>
-      <h2 data-i18n="bybit_login_h2">바이빗 로그인 &amp; 보안 인증</h2>
-      <span class="line"></span>
-    </div>
-    <p class="section-sub" data-i18n="bybit_login_sub">거래소 목록에서 바이빗을 선택하면 바이빗 로그인 화면이 열립니다. 이메일·비밀번호로 로그인하고 보안 인증까지 마치면 연동이 진행됩니다.</p>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/bybit/login-01-email.jpg?v=1" alt="바이빗 이메일 입력 화면"><span class="hl pill" style="left:3.5%;top:43.8%;width:93%;height:6.2%;"></span></div></div>
-      <div class="body">
-        <span class="num">4</span>
-        <h3 data-i18n="bybit_login1_h3">이메일 입력</h3>
-        <p data-i18n="bybit_login1_p">바이빗 로그인 화면이 열리면 <b>Email</b> 탭에서 가입한 <b>이메일 주소</b>를 입력하고 <span class="kbd bybit">Next</span> 를 누릅니다.</p>
-        <div class="note tip"><i data-lucide="key-round"></i><span data-i18n="bybit_login1_note">‘Log in with passkey’가 아니라 <b>이메일로 로그인</b>하세요. 사전 준비에서 패스키를 삭제해 두었다면 이 화면이 막힘 없이 진행됩니다.</span></div>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/bybit/login-02-password.jpg?v=1" alt="바이빗 비밀번호 입력 화면"><span class="hl pill" style="left:3.5%;top:51.2%;width:93%;height:6.2%;"></span><span class="hl pill" style="left:3.5%;top:62.9%;width:93%;height:6.3%;"></span></div></div>
-      <div class="body">
-        <span class="num">5</span>
-        <h3 data-i18n="bybit_login2_h3">비밀번호 입력 후 로그인</h3>
-        <p data-i18n="bybit_login2_p">이메일을 확인한 뒤 <b>Password</b> 칸에 비밀번호를 입력하고 <span class="kbd bybit">Log in</span> 을 누릅니다.</p>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/bybit/login-03-puzzle.jpg?v=1" alt="바이빗 슬라이드 퍼즐 보안 확인"><span class="hl pill" style="left:9.5%;top:64.3%;width:24%;height:7.4%;"></span></div></div>
-      <div class="body">
-        <span class="num">6</span>
-        <h3 data-i18n="bybit_login3_h3">슬라이드 퍼즐 인증</h3>
-        <p data-i18n="bybit_login3_p"><b>‘Slide to complete the puzzle’</b> 보안 확인이 나타나면 왼쪽의 <span class="kbd bybit">슬라이더</span> 를 오른쪽으로 밀어 퍼즐 조각을 맞춥니다.</p>
-        <div class="note tip"><i data-lucide="refresh-cw"></i><span data-i18n="bybit_login3_note">퍼즐이 어긋나면 아래 <b>새로고침</b> 아이콘을 눌러 다시 시도할 수 있어요.</span></div>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/bybit/login-04-2fa.jpg?v=1" alt="바이빗 보안 인증 — Google 2FA 코드 입력"><span class="hl sq" style="left:13%;top:54.3%;width:74%;height:6.6%;"></span></div></div>
-      <div class="body">
-        <span class="num">7</span>
-        <h3 data-i18n="bybit_login4_h3">보안 인증 (Google 2FA)</h3>
-        <p data-i18n="bybit_login4_p"><b>‘Security Verification’</b> 창이 뜨면 <b>Google Authenticator(2FA)</b> 앱의 <b>6자리 코드</b>를 입력합니다. 6자리를 모두 입력하면 자동으로 다음 단계로 넘어갑니다.</p>
-        <div class="note tip"><i data-lucide="info"></i><span data-i18n="bybit_login4_note">계정 보안 설정에 따라 이메일 인증 코드 등 다른 인증이 추가로 요구될 수 있어요. 화면 안내에 따라 입력하면 됩니다.</span></div>
-      </div>
-    </article>
-  </section>
-
-  <!-- ===================== SECTION 2 ===================== -->
-  <section class="section">
-    <div class="section-head">
-      <span class="sn">STEP 8–9</span>
-      <h2 data-i18n="bybit_sec2_h2">연동 완료</h2>
-      <span class="line"></span>
-    </div>
-    <p class="section-sub" data-i18n="bybit_sec2_sub">바이빗 로그인과 보안 인증을 마치면 연동이 완료되고, ZKAP에서 바이빗 자산을 바로 확인할 수 있습니다.</p>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/bybit/12-welcome.jpg?v=1" data-src-ko="images/bybit/12-welcome.jpg?v=1" data-src-en="images/bybit/12-welcome_en.jpg?v=1" alt="연동 완료 환영 화면"><span class="hl pill" data-pos-ko="3,88.5,94,6.3" data-pos-en="3,87.5,94,6.9" style="left:3%;top:88.5%;width:94%;height:6.3%;"></span></div></div>
-      <div class="body">
-        <span class="num">8</span>
-        <h3 data-i18n="bybit_step4_h3">연동 완료 화면</h3>
-        <p data-i18n="bybit_step4_p">인증을 모두 마치면 <b>‘환영합니다! 🎉 이제 스마트한 거래를 시작하세요’</b> 화면이 나타납니다. 하단의 <span class="kbd blue">거래 시작하기</span> 버튼을 누릅니다.</p>
-        <div class="note ok"><i data-lucide="party-popper"></i><span data-i18n="bybit_step4_note">여기까지 오면 바이빗 연동이 정상적으로 완료된 것입니다.</span></div>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/bybit/13-connected.jpg?v=2" data-src-ko="images/bybit/13-connected.jpg?v=2" data-src-en="images/bybit/13-connected_en.jpg?v=2" alt="연동 후 자산 표시"><span class="hl sq" data-pos-ko="7,45.3,62,5" data-pos-en="7.5,45.9,66,3.8" style="left:7%;top:45.3%;width:62%;height:5%;"></span></div></div>
-      <div class="body">
-        <span class="num">9</span>
-        <h3 data-i18n="bybit_step5_h3">자산 확인</h3>
-        <p data-i18n="bybit_step5_p">ZKAP 홈으로 돌아오면 <b>총 자산</b>에 바이빗 보유 자산이 합산되어 표시되고, 자산 목록에서 코인별 보유 현황을 확인할 수 있습니다.</p>
       </div>
     </article>
   </section>

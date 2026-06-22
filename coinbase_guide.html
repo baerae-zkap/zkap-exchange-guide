@@ -234,104 +234,9 @@ body[data-lang="en"] .phone img.shot-en{display:block;}
     <div class="kicon"><i data-lucide="key-round"></i></div>
     <div>
       <h2 data-i18n="coinbase_keybox_h2">가장 중요한 포인트 — 꼭 이메일(ID)·비밀번호로 로그인하세요</h2>
-      <p data-i18n="coinbase_keybox_p">코인베이스에 <b>패스키(Passkey)</b>가 설정되어 있으면 ZKAP 연동 중 <b>‘Confirm your passkey’</b> 화면에서 막힐 수 있습니다. 가장 확실한 방법은 연동을 시작하기 전에 아래 <b>‘사전 준비’</b> 순서대로 <b>코인베이스 패스키를 먼저 삭제</b>한 뒤 <b>이메일 / 비밀번호 로그인</b>으로 진행하는 것입니다. (이미 로그인 도중 패스키 화면을 만났다면 <b>OR USE ANOTHER METHOD</b> 아래의 <span class="tag">Password</span> · <span class="tag">Text message</span> 로 전환할 수도 있어요 — <b>STEP 6 · 8</b> 참고)</p>
+      <p data-i18n="coinbase_keybox_p">코인베이스 로그인 중에는 <b>‘Sign in with passkey’</b> 같은 패스키(Passkey) 버튼이 나타납니다. 하지만 ZKAP 연동은 <b>이메일 + 비밀번호 로그인</b>으로 진행해야 정상적으로 연결됩니다. 패스키 버튼은 누르지 마세요. <b>‘Confirm your passkey’</b> 화면이 뜨면 <b>OR USE ANOTHER METHOD</b> 아래의 <span class="tag">Password</span> · <span class="tag">Text message</span> 로 전환하면 됩니다 (STEP 6 · 8 참고).</p>
     </div>
   </div>
-
-  <!-- ===================== 사전 준비 · 패스키 삭제 ===================== -->
-  <section class="section prep">
-    <div class="section-head">
-      <span class="sn" data-i18n="coinbase_prep_sn">사전 준비</span>
-      <h2 data-i18n="coinbase_prep_h2">코인베이스 패스키 미리 삭제하기</h2>
-      <span class="line"></span>
-    </div>
-    <p class="section-sub" data-i18n="coinbase_prep_sub">로그인 중 ‘Confirm your passkey’ 화면 때문에 막히지 않으려면, 연동을 시작하기 전에 코인베이스 앱에서 패스키를 삭제해 두는 것이 가장 확실합니다. 아래 순서대로 패스키를 삭제한 뒤 STEP 1부터 진행하세요.</p>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-01-home.png?v=3" alt="코인베이스 앱 홈"></div></div>
-      <div class="body">
-        <span class="num">1</span>
-        <h3 data-i18n="coinbase_prep1_h3">코인베이스 앱에서 시작</h3>
-        <p data-i18n="coinbase_prep1_p">코인베이스 앱을 열고 왼쪽 상단의 <span class="kbd">☰ 메뉴</span> 아이콘을 누릅니다.</p>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-02-menu.png?v=3" alt="메뉴 — 계정 설정"></div></div>
-      <div class="body">
-        <span class="num">2</span>
-        <h3 data-i18n="coinbase_prep2_h3">계정 설정 열기</h3>
-        <p data-i18n="coinbase_prep2_p">메뉴가 열리면 맨 위의 <b>내 프로필(이름 · Account &amp; settings)</b> 영역을 눌러 계정 설정으로 들어갑니다.</p>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-03-security.png?v=3" alt="Security 화면"></div></div>
-      <div class="body">
-        <span class="num">3</span>
-        <h3 data-i18n="coinbase_prep3_h3">‘2-step verification’ 선택</h3>
-        <p data-i18n="coinbase_prep3_p">계정 설정에서 <b>Security</b>(보안) 화면으로 들어갑니다. 목록에서 <span class="kbd">2-step verification</span> 을 누릅니다.</p>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-04-2step.png?v=3" alt="2-step verification 화면"></div></div>
-      <div class="body">
-        <span class="num">4</span>
-        <h3 data-i18n="coinbase_prep4_h3">‘Passkey’ 선택</h3>
-        <p data-i18n="coinbase_prep4_p"><b>2-step verification</b> 화면의 <b>Active</b> 목록에서 맨 위의 <span class="kbd">Passkey</span> 를 누릅니다.</p>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-05-passkey.png?v=3" alt="등록된 패스키"></div></div>
-      <div class="body">
-        <span class="num">5</span>
-        <h3 data-i18n="coinbase_prep5_h3">패스키 옵션 열기</h3>
-        <p data-i18n="coinbase_prep5_p">Passkey 화면에 등록된 패스키(예: <b>Samsung Pass</b>)가 보입니다. 오른쪽의 <span class="kbd">⋮ (점 세 개)</span> 버튼을 누릅니다.</p>
-      </div>
-    </article>
-
-    <article class="step flip critical">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-06-options.png?v=3" alt="옵션 시트 — Remove"></div></div>
-      <div class="body">
-        <span class="badge-crit"><i data-lucide="trash-2"></i> <span data-i18n="coinbase_prep6_badge">핵심 단계</span></span>
-        <span class="num">6</span>
-        <h3 data-i18n="coinbase_prep6_h3">‘Remove(삭제)’ 선택</h3>
-        <p data-i18n="coinbase_prep6_p">아래에서 올라온 옵션 시트에서 빨간색 <span class="kbd">🗑 Remove</span> 를 누릅니다.</p>
-        <div class="note warn"><i data-lucide="shield-check"></i><span data-i18n="coinbase_prep6_note">패스키를 삭제해도 <b>코인베이스 계정은 그대로 유지</b>됩니다. 이후 비밀번호·문자(SMS) 인증 등으로 로그인할 수 있어요.</span></div>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-07-confirm.png?v=3" alt="삭제 확인 다이얼로그"></div></div>
-      <div class="body">
-        <span class="num">7</span>
-        <h3 data-i18n="coinbase_prep7_h3">삭제 확인</h3>
-        <p data-i18n="coinbase_prep7_p"><b>‘Are you sure you want to remove …?’</b> 확인 창이 뜨면 <span class="kbd">Remove</span> 를 눌러 삭제를 확정합니다.</p>
-      </div>
-    </article>
-
-    <article class="step flip">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-08-verify.png?v=4" alt="본인 인증 — Confirm your passkey"></div></div>
-      <div class="body">
-        <span class="num">8</span>
-        <h3 data-i18n="coinbase_prep8_h3">본인 인증</h3>
-        <p data-i18n="coinbase_prep8_p"><b>‘Confirm your passkey’</b> 화면이 나오면 <b>OR USE ANOTHER METHOD</b> 아래에 나오는 인증 방식 중 아무거나 사용해 인증하면 됩니다. 여기서는 <span class="kbd">Text message</span> 를 사용했습니다.</p>
-        <div class="note tip"><i data-lucide="info"></i><span data-i18n="coinbase_prep8_note"><span class="kbd">Authenticator</span>, <span class="kbd">Push notification</span>, <span class="kbd">Text message</span> 중 본인이 쓰기 편한 방식을 고르면 돼요.</span></div>
-      </div>
-    </article>
-
-    <article class="step">
-      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-09-removed.png?v=3" alt="패스키 삭제 완료"></div></div>
-      <div class="body">
-        <span class="num">9</span>
-        <h3 data-i18n="coinbase_prep9_h3">삭제 완료 확인</h3>
-        <p data-i18n="coinbase_prep9_p">패스키가 삭제되면 토글이 <b>Off</b> 로 바뀌고 <b>‘Passkey removed’</b> 안내와 보안 알림이 표시됩니다. 이제 로그인 시 패스키 인증이 요구되지 않으니, <b>STEP 1</b>부터 비밀번호 로그인으로 연동을 진행하세요.</p>
-        <div class="note ok"><i data-lucide="check-circle-2"></i><span data-i18n="coinbase_prep9_note">패스키를 미리 삭제했다면 로그인 중 <b>STEP 6 · 8</b>(패스키 대신 다른 방법 선택)은 거치지 않아도 됩니다.</span></div>
-      </div>
-    </article>
-  </section>
 
   <!-- ===================== SECTION 1 ===================== -->
   <section class="section">
@@ -477,6 +382,101 @@ body[data-lang="en"] .phone img.shot-en{display:block;}
         <span class="num">12</span>
         <h3 data-i18n="coinbase_step10_h3">자산 확인</h3>
         <p data-i18n="coinbase_step10_p">ZKAP 홈으로 돌아오면 <b>총 자산</b>에 코인베이스 보유 자산이 합산되어 표시되고, <b>‘거래소 1개 잘 연동되어 있어요’</b> 문구와 <b>연동된 거래소</b> 목록에서 코인베이스가 <b>연결됨</b> 상태로 표시됩니다.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== 사전 준비 · 패스키 삭제 ===================== -->
+  <section class="section prep">
+    <div class="section-head">
+      <span class="sn" data-i18n="coinbase_prep_sn">선택 사항</span>
+      <h2 data-i18n="coinbase_prep_h2">패스키를 삭제하면 다음 로그인이 더 편해요</h2>
+      <span class="line"></span>
+    </div>
+    <p class="section-sub" data-i18n="coinbase_prep_sub">ZKAP 연동은 이메일·비밀번호 로그인으로만 진행돼요. 코인베이스에 패스키가 남아 있으면 로그인할 때마다 ‘Confirm your passkey’ 화면에서 다른 방법(STEP 6·8)을 골라야 합니다. 코인베이스 앱에서 패스키를 한 번 삭제해 두면 다음 로그인부터 이 화면이 사라져 더 빠르고 편하게 연동할 수 있어요. (지금 연동 중이라면 이번 연동을 마친 뒤에 진행하세요.)</p>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-01-home.png?v=3" alt="코인베이스 앱 홈"></div></div>
+      <div class="body">
+        <span class="num">1</span>
+        <h3 data-i18n="coinbase_prep1_h3">코인베이스 앱에서 시작</h3>
+        <p data-i18n="coinbase_prep1_p">코인베이스 앱을 열고 왼쪽 상단의 <span class="kbd">☰ 메뉴</span> 아이콘을 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-02-menu.png?v=3" alt="메뉴 — 계정 설정"></div></div>
+      <div class="body">
+        <span class="num">2</span>
+        <h3 data-i18n="coinbase_prep2_h3">계정 설정 열기</h3>
+        <p data-i18n="coinbase_prep2_p">메뉴가 열리면 맨 위의 <b>내 프로필(이름 · Account &amp; settings)</b> 영역을 눌러 계정 설정으로 들어갑니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-03-security.png?v=3" alt="Security 화면"></div></div>
+      <div class="body">
+        <span class="num">3</span>
+        <h3 data-i18n="coinbase_prep3_h3">‘2-step verification’ 선택</h3>
+        <p data-i18n="coinbase_prep3_p">계정 설정에서 <b>Security</b>(보안) 화면으로 들어갑니다. 목록에서 <span class="kbd">2-step verification</span> 을 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-04-2step.png?v=3" alt="2-step verification 화면"></div></div>
+      <div class="body">
+        <span class="num">4</span>
+        <h3 data-i18n="coinbase_prep4_h3">‘Passkey’ 선택</h3>
+        <p data-i18n="coinbase_prep4_p"><b>2-step verification</b> 화면의 <b>Active</b> 목록에서 맨 위의 <span class="kbd">Passkey</span> 를 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-05-passkey.png?v=3" alt="등록된 패스키"></div></div>
+      <div class="body">
+        <span class="num">5</span>
+        <h3 data-i18n="coinbase_prep5_h3">패스키 옵션 열기</h3>
+        <p data-i18n="coinbase_prep5_p">Passkey 화면에 등록된 패스키(예: <b>Samsung Pass</b>)가 보입니다. 오른쪽의 <span class="kbd">⋮ (점 세 개)</span> 버튼을 누릅니다.</p>
+      </div>
+    </article>
+
+    <article class="step flip critical">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-06-options.png?v=3" alt="옵션 시트 — Remove"></div></div>
+      <div class="body">
+        <span class="badge-crit"><i data-lucide="trash-2"></i> <span data-i18n="coinbase_prep6_badge">핵심 단계</span></span>
+        <span class="num">6</span>
+        <h3 data-i18n="coinbase_prep6_h3">‘Remove(삭제)’ 선택</h3>
+        <p data-i18n="coinbase_prep6_p">아래에서 올라온 옵션 시트에서 빨간색 <span class="kbd">🗑 Remove</span> 를 누릅니다.</p>
+        <div class="note warn"><i data-lucide="shield-check"></i><span data-i18n="coinbase_prep6_note">패스키를 삭제해도 <b>코인베이스 계정은 그대로 유지</b>됩니다. 이후 비밀번호·문자(SMS) 인증 등으로 로그인할 수 있어요.</span></div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-07-confirm.png?v=3" alt="삭제 확인 다이얼로그"></div></div>
+      <div class="body">
+        <span class="num">7</span>
+        <h3 data-i18n="coinbase_prep7_h3">삭제 확인</h3>
+        <p data-i18n="coinbase_prep7_p"><b>‘Are you sure you want to remove …?’</b> 확인 창이 뜨면 <span class="kbd">Remove</span> 를 눌러 삭제를 확정합니다.</p>
+      </div>
+    </article>
+
+    <article class="step flip">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-08-verify.png?v=4" alt="본인 인증 — Confirm your passkey"></div></div>
+      <div class="body">
+        <span class="num">8</span>
+        <h3 data-i18n="coinbase_prep8_h3">본인 인증</h3>
+        <p data-i18n="coinbase_prep8_p"><b>‘Confirm your passkey’</b> 화면이 나오면 <b>OR USE ANOTHER METHOD</b> 아래에 나오는 인증 방식 중 아무거나 사용해 인증하면 됩니다. 여기서는 <span class="kbd">Text message</span> 를 사용했습니다.</p>
+        <div class="note tip"><i data-lucide="info"></i><span data-i18n="coinbase_prep8_note"><span class="kbd">Authenticator</span>, <span class="kbd">Push notification</span>, <span class="kbd">Text message</span> 중 본인이 쓰기 편한 방식을 고르면 돼요.</span></div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="shot"><div class="phone"><img src="images/coinbase/passkey-delete-09-removed.png?v=3" alt="패스키 삭제 완료"></div></div>
+      <div class="body">
+        <span class="num">9</span>
+        <h3 data-i18n="coinbase_prep9_h3">삭제 완료 확인</h3>
+        <p data-i18n="coinbase_prep9_p">패스키가 삭제되면 토글이 <b>Off</b> 로 바뀌고 <b>‘Passkey removed’</b> 안내와 보안 알림이 표시됩니다. 이제 다음 로그인부터는 ‘Confirm your passkey’ 화면 없이 바로 비밀번호로 로그인할 수 있어요.</p>
+        <div class="note ok"><i data-lucide="check-circle-2"></i><span data-i18n="coinbase_prep9_note">이렇게 패스키를 삭제해두면 다음 로그인부터는 <b>STEP 6 · 8</b>(패스키 대신 다른 방법 선택)을 거치지 않아도 돼요.</span></div>
       </div>
     </article>
   </section>
